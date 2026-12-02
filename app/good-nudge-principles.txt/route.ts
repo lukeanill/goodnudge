@@ -1,7 +1,7 @@
 import { getContent } from "@/lib/content";
 import { principlesTxt } from "@/lib/guidance";
 
-// Public, read-only. The principles, links and ratings that /good-nudge.txt sends Claude to in Step 3.
+// Public, read-only. The principles index that /good-nudge.txt sends Claude to in Step 3 (each principle has its own page under /good-nudge-principles/).
 // Plain text, and a separate short page, so web readers are less likely to summarize it.
 export const revalidate = 60;
 

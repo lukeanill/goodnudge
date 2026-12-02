@@ -12,6 +12,9 @@ import { mockups } from "./mockups";
 // expands to full screen while its fill darkens and blurs (ease-in-out); the title loads second, the
 // two columns third. Closing plays it in reverse.
 const EASE = [0.8, 0, 0.2, 1] as const; // the design system's ease-in-out-normal
+// The card growing to full screen moves a long way, so ease-in-out-normal (steep in the middle) made it snap across in about a quarter of a
+// second. ease-in-out-slight (the design system's softer curve) spreads the same movement over the whole duration.
+const EASE_RECT = [0.2, 0, 0, 1] as const;
 
 type Phase = "opening" | "open" | "closing";
 type Vp = { w: number; h: number };
@@ -63,9 +66,9 @@ export function CardOverlay({ principle, bg, origin, onClosed }: { principle: Pr
 
   const closing = phase === "closing";
   const isRow = origin.kind === "row";
-  const radius = isRow ? 8 : (12 * origin.width) / 309; // the card's (or row's) own corner radius
+  const radius = isRow ? 8 : vp.w < 640 ? 12 : (12 * origin.width) / 309; // the card's (or row's) own corner radius (phone cards are a fixed 12)
   const dy = reduce ? 0 : 12;
-  const t = (duration: number, delay = 0) => (reduce ? { duration: 0 } : { duration, delay, ease: EASE });
+  const t = (duration: number, delay = 0, ease: readonly [number, number, number, number] = EASE) => (reduce ? { duration: 0 } : { duration, delay, ease });
   const face = closing && closeRect ? closeRect : origin;
   const num = String(bg).padStart(2, "0");
 
@@ -102,7 +105,7 @@ export function CardOverlay({ principle, bg, origin, onClosed }: { principle: Pr
         style={{ backgroundColor: edge }}
         initial={inset(origin, vp, radius)}
         animate={closing && closeRect ? inset(closeRect, vp, radius) : FULL}
-        transition={closing ? t(0.5, 0.15) : t(0.6, 0.1)}
+        transition={closing ? t(0.5, 0.15, EASE_RECT) : t(0.6, 0.1, EASE_RECT)}
         onAnimationComplete={() => (closing ? onClosed() : setPhase("open"))}
       >
         {/* Base layer: the same image the card in the grid already shows (cached), so there is never a flash of flat colour. */}
@@ -126,10 +129,10 @@ export function CardOverlay({ principle, bg, origin, onClosed }: { principle: Pr
           style={{ opacity: hiRes ? 1 : 0 }}
         />
         <motion.div
-          className="absolute inset-0 bg-[rgba(30,30,30,0.32)] backdrop-blur-[80px]"
+          className="absolute inset-0 bg-[rgba(30,30,30,0.32)]"
           initial={{ opacity: 0 }}
           animate={{ opacity: closing ? 0 : 1 }}
-          transition={closing ? t(0.5, 0.15) : t(0.6, 0.1)}
+          transition={closing ? t(0.5, 0.15, EASE_RECT) : t(0.6, 0.1, EASE_RECT)}
         />
         <motion.div
           className="@container absolute top-0 left-0"

@@ -57,7 +57,7 @@ export function CardFace({
     <article
       className={
         "relative flex flex-col overflow-clip rounded-[3.883cqw] p-[10.356cqw] " +
-        (fill ? "" : "max-sm:rounded-[12px] max-sm:p-8 ") +
+        "max-sm:rounded-[12px] max-sm:p-8 " +
         (fill ? "size-full " : "aspect-[309/388] h-full w-full max-sm:aspect-auto max-sm:min-h-[280px] ") +
         (withBg ? "bg-secondary" : "")
       }
@@ -74,10 +74,10 @@ export function CardFace({
           className="pointer-events-none absolute inset-0 size-full object-cover"
         />
       )}
-      <p className={"relative text-right text-[max(11px,4.207cqw)] leading-none font-medium tracking-[0.04em] text-primary opacity-75 " + (fill ? "" : "max-sm:text-[13px]")}>{principle.category}</p>
-      {(principle.image || principle.model) && <CardImage principle={principle} live={!fill && animate} grid={!fill} />}
-      <div className={"min-h-[3.2cqw] flex-1 " + (fill ? "" : "max-sm:min-h-[117px]")} />
-      <div className={"relative flex flex-col gap-[1.294cqw] " + (fill ? "" : "max-sm:gap-1")}>
+      <p className={"relative text-right text-[max(11px,4.207cqw)] leading-none font-medium tracking-[0.04em] text-primary opacity-75 max-sm:text-[13px]"}>{principle.category}</p>
+      {(principle.image || principle.model) && <CardImage principle={principle} live={!fill && animate} grid />}
+      <div className={"min-h-[3.2cqw] flex-1 max-sm:min-h-[117px]"} />
+      <div className={"relative flex flex-col gap-[1.294cqw] max-sm:gap-1"}>
         <h2 className={"text-h5-sec text-primary " + shadow}>{principle.name}</h2>
         <div className="flex flex-col">
           <p className={"text-md text-white " + shadow}>{body}</p>

@@ -15,6 +15,7 @@ const EASE = [0.8, 0, 0.2, 1] as const; // the design system's ease-in-out-norma
 // The card growing to full screen moves a long way, so ease-in-out-normal (steep in the middle) made it snap across in about a quarter of a
 // second. ease-in-out-slight (the design system's softer curve) spreads the same movement over the whole duration.
 const EASE_RECT = [0.2, 0, 0, 1] as const;
+const EASE_OUT = [0, 0, 0.35, 1] as const; // ease-out-normal, for the card text crossfade
 
 type Phase = "opening" | "open" | "closing";
 type Vp = { w: number; h: number };
@@ -134,15 +135,19 @@ export function CardOverlay({ principle, bg, origin, onClosed }: { principle: Pr
           animate={{ opacity: closing ? 0 : 1 }}
           transition={closing ? t(0.5, 0.15, EASE_RECT) : t(0.6, 0.1, EASE_RECT)}
         />
-        <motion.div
-          className="@container absolute top-0 left-0"
-          style={{ width: face.width, height: face.height }}
-          initial={{ opacity: 1 }}
-          animate={{ opacity: closing ? 1 : 0 }}
-          transition={closing ? t(0.15, 0.5) : t(0.15)}
-        >
-          {isRow ? <RowFace principle={principle} tone={origin.alt ? "solid-alt" : "solid-plain"} /> : <CardFace principle={principle} bg={bg} withBg={false} fill />}
-        </motion.div>
+      </motion.div>
+
+      {/* The card's own text and art: pinned to the screen where the card is (not inside the growing box, whose top-left corner moves), so it
+          stays put while it crossfades with the growing card instead of drifting with it. It fades out slowly as the card opens, and back in
+          over the last part of the close, so it never pops. */}
+      <motion.div
+        className="@container pointer-events-none fixed z-50"
+        style={{ top: face.top, left: face.left, width: face.width, height: face.height }}
+        initial={{ opacity: 1 }}
+        animate={{ opacity: closing ? 1 : 0 }}
+        transition={closing ? t(0.3, 0.3, EASE_OUT) : t(0.35, 0, EASE_OUT)}
+      >
+        {isRow ? <RowFace principle={principle} tone={origin.alt ? "solid-alt" : "solid-plain"} /> : <CardFace principle={principle} bg={bg} withBg={false} fill />}
       </motion.div>
 
       {/* Title and content: fixed to the screen, so they never shift while the card is still growing. */}

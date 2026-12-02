@@ -59,7 +59,7 @@ export function TestYourDesign() {
             type="button"
             onClick={copy}
             aria-label="Copy the prompt"
-            className="cursor-pointer rounded-[16px] border border-[rgba(30,30,30,0.32)] bg-[rgba(246,244,244,0.12)] p-6 text-left backdrop-blur-[30px]"
+            className="max-h-[50dvh] cursor-pointer overflow-y-auto overscroll-contain rounded-[16px] border border-[rgba(30,30,30,0.32)] bg-[rgba(246,244,244,0.12)] p-6 text-left backdrop-blur-[30px]"
           >
             <pre ref={promptRef} className="font-['Geist_Mono',ui-monospace,monospace] text-[18px] leading-[1.4] font-medium whitespace-pre-wrap text-background">
               {STARTER_PROMPT}

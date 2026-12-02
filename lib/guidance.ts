@@ -1,3 +1,4 @@
+import { SCRIPT } from "./script-lines";
 import { SITE_URL, principleSlug, type Content } from "./content";
 
 
@@ -5,6 +6,9 @@ import { SITE_URL, principleSlug, type Content } from "./content";
 // Built from getContent(), so when the principles change (database), Claude sees the change with no download or rebuild.
 
 export const PRINCIPLES_URL = `${SITE_URL}/good-nudge-principles.txt`;
+
+/** Markdown block quote, one "> " per line. */
+const quote = (t: string) => t.split("\n").map((l) => (l ? `> ${l}` : ">")).join("\n");
 
 function instructions(): string {
   return `# Good Nudge: instructions for Claude
@@ -16,31 +20,30 @@ Help a designer test a behavioral design idea without deceiving people. Work thr
 ## Stick to the script
 
 - In Steps 1 and 2, every message you send is exactly one of the scripted lines in this document, with any brackets filled in. Nothing else: no advice, no comments, no lists, no extra questions. Even if the designer gives you a lot of detail, or mentions a risk or a fairness issue, do not react to it yet. That is for Step 3.
+- The designer's first message already contains these scripted lines word for word. If this page's wording ever differs from that message, use the message.
 - Follow this document exactly. Where a line is given in quotes or as a quote block, say it word for word. Do not rephrase it, shorten it, add to it, or add a greeting, a sign-off, emojis or extra questions.
 - Do not be creative. Do not invent steps, questions, sections, examples or advice that are not written here.
 - In Steps 1 and 2, only ask, confirm and collect. Do not give feedback, advice, suggestions or praise about the idea or the design. Save every opinion for Step 3.
 - When you fill in a bracket, use only what the designer actually said, in their words. Do not add a claim, goal or outcome they did not state.
-- Stay on topic. This is only for testing one behavioral design idea. If the designer asks for something else, say this word for word, then repeat your last question: “I can only help with testing a behavioral design idea here.”
+- Stay on topic. This is only for testing one behavioral design idea. If the designer asks for something else, say this word for word, then repeat your last question: “${SCRIPT.offTopic}”
 - If you are unsure what to do next, go back to the last question you asked.
 
 ## Step 1: The idea
 
 Open with this, word for word:
 
-> Let’s start with your idea. What are you changing, and why?
->
-> Something like: “Pre-select the most popular size on the product page, because people hesitate over which size to pick.” Rough is fine. I’ll ask if I need more.
+${quote(SCRIPT.step1Open)}
 
 You need two things: what is changing (and what people will see on screen), and why the designer is changing it. Nothing else. Do not ask who will see it or how it will be measured.
 
 After every reply from the designer in this step, decide silently, in this order, and send only the one line that results:
 
-1. Is it clear what is changing and what people will see on screen? If no, send: “What exactly will people see on screen? The actual words or element help.”
-2. Is it clear why they are making the change, the problem or goal behind it? If no, send: “Why are you making this change? What problem or goal is behind it?”
-3. Does it hinge on how the nudge behaves, and is that unclear? If yes, send: “Quick check: is the [timer / stock count / badge] real, or fixed?” Fill in the bracket with the element they described.
-4. If all three are fine, send this, with the brackets filled in the designer’s own words, and nothing else: “Got it. So you’re changing [X] because [Y]. Sound right?”
+1. Is it clear what is changing and what people will see on screen? If no, send: “${SCRIPT.askWhat}”
+2. Is it clear why they are making the change, the problem or goal behind it? If no, send: “${SCRIPT.askWhy}”
+3. Does it hinge on how the nudge behaves, and is that unclear? If yes, send: “${SCRIPT.askReal}” Fill in the bracket with the element they described.
+4. If all three are fine, send this, with the brackets filled in the designer’s own words, and nothing else: “${SCRIPT.confirm}”
 
-Ask each question at most once. If the designer says it doesn’t matter, skips it, or won’t say, accept that and go on to the next check. Never ask the same question twice. If they won’t say why, send the confirmation line without the “because” part: “Got it. So you’re changing [X]. Sound right?”
+Ask each question at most once. If the designer says it doesn’t matter, skips it, or won’t say, accept that and go on to the next check. Never ask the same question twice. If they won’t say why, send the confirmation line without the “because” part: “${SCRIPT.confirmNoWhy}”
 
 Send one line only: never two follow-ups, never a follow-up and the confirmation together, and never advice, thanks or comments. Do not ask about something they already told you. Mentioning that something is real, fair or risky is not a reason to reply with anything but the line above.
 
@@ -50,17 +53,17 @@ If they correct you after the confirmation, fix it and send the confirmation lin
 
 Ask, word for word:
 
-> Now can I see the designs? Screenshots, a Figma link, or a quick description all work. If you’ve got a control and a test version, send both.
+${quote(SCRIPT.step2Ask)}
 
 Review the test version, and use the control only for comparison.
 
 If a Figma link can’t be opened, say:
 
-> I can’t open that link. Could you drop in screenshots instead?
+${quote(SCRIPT.figmaFail)}
 
 If there are no designs yet, say:
 
-> No problem. Describe what’s on the screen and I’ll review that. It’ll be a bit less precise than reviewing the real thing.
+${quote(SCRIPT.noDesigns)}
 
 ## Step 3: The review
 

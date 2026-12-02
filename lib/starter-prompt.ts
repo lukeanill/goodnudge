@@ -3,4 +3,4 @@ export const GUIDANCE_URL = "https://goodnudge.lukeai.space/good-nudge.txt";
 
 export const STARTER_PROMPT = `Follow the instructions at: ${GUIDANCE_URL} to help evaluate a design change.
 
-If you can't open the link, tell me and stop. Don't start without the instructions.`;
+If you can't open the link, or you can only see a summary of it and not the exact wording, tell me and stop. Don't start without the instructions.`;

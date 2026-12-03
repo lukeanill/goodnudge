@@ -1,0 +1,733 @@
+{
+ "1": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "2": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "3": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "4": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "5": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "6": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "7": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "8": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "9": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "10": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "11": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "12": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "13": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "14": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "15": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "16": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "17": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "18": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "19": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "20": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "21": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "22": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "23": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "24": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "25": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "26": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "27": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "28": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "29": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "30": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "31": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "32": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "33": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "34": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "35": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "36": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "37": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "38": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "39": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "40": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "41": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "42": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ],
+ "43": [
+  {
+   "site": "Example Site A",
+   "description": "Placeholder text: one short line about how this site uses the principle.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site B",
+   "description": "Placeholder text for the prototype: a longer line that wraps onto a few lines so we can see how three boxes sit side by side.",
+   "url": "https://example.com"
+  },
+  {
+   "site": "Example Site C",
+   "description": "Placeholder text with a medium length, replaced by a real researched example later.",
+   "url": "https://example.com"
+  }
+ ]
+}

@@ -2,6 +2,9 @@ import data from "@/data/behavioral_principles.json";
 import visuals from "@/data/visuals.json";
 import models from "@/data/models.json";
 
+/** A real, well-known site that uses the principle ("In the wild" on the open card). Up to 3 per principle; clicking one opens `url`. */
+export type Example = { site: string; description: string; url: string };
+
 export type Principle = {
   id: number;
   category: string;
@@ -12,6 +15,8 @@ export type Principle = {
   darkPatternRating: number;
   darkPatternReason: string;
   healthyExample: string;
+  /** Real-world examples, in display order. Empty until the `examples` table (db/examples.sql) has rows for this principle. */
+  examples?: Example[];
   /** Illustration shown top right on the card (sample content). */
   image?: { src: string; w: number; h: number };
   /** 3D model of the illustration (public/models): a still for the grid and table, and the model itself, loaded on hover. */
@@ -94,11 +99,39 @@ async function fromDatabase(): Promise<(Omit<Content, "tagline" | "categories"> 
 }
 
 /**
+ * The in-the-wild examples, from the `examples` table (db/examples.sql). Kept apart from the main query on purpose: if the table is missing or
+ * the query fails, the site still loads, just without examples.
+ */
+async function examplesFromDatabase(): Promise<Map<number, Example[]>> {
+  const out = new Map<number, Example[]>();
+  const conn = (process.env.STORAGE_URL ?? process.env.DATABASE_URL)?.trim();
+  if (!conn) return out;
+  try {
+    const host = new URL(conn).hostname;
+    const res = await fetch(`https://${host}/sql`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Neon-Connection-String": conn },
+      body: JSON.stringify({ query: "select principle_id, site, description, url from examples order by principle_id, position", params: [] }),
+      next: { revalidate: 60 },
+    });
+    if (!res.ok) return out;
+    for (const r of (await res.json()).rows as { principle_id: number; site: string; description: string; url: string }[]) {
+      const list = out.get(r.principle_id) ?? [];
+      list.push({ site: r.site, description: r.description, url: r.url });
+      out.set(r.principle_id, list);
+    }
+  } catch {
+    // no examples table yet, or the database is unreachable: carry on without them
+  }
+  return out;
+}
+
+/**
  * The single place the site reads content from: database first, the JSON file as fallback.
  */
 export async function getContent(): Promise<Content> {
   const images = visuals as Record<string, { src: string; w: number; h: number }>;
-  const db = await fromDatabase();
+  const [db, examples] = await Promise.all([fromDatabase(), examplesFromDatabase()]);
   const base = db ?? {
     title: data.title,
     scale: data.darkPatternScale,
@@ -112,7 +145,7 @@ export async function getContent(): Promise<Content> {
     // The model has the same name as the illustration it replaces: /img/anchor.png -> /models/anchor.glb
     const name = image?.src.split("/").pop()?.replace(/\.[a-z]+$/, "") ?? "";
     const info = modelInfo[name];
-    return { ...p, image, model: info ? { glb: `/models/${name}.glb`, still: `/models/still/${name}.webp`, radius: info.radius, distance: info.distance, amp: info.amp, shift: info.shift } : undefined };
+    return { ...p, examples: examples.get(p.id) ?? [], image, model: info ? { glb: `/models/${name}.glb`, still: `/models/still/${name}.webp`, radius: info.radius, distance: info.distance, amp: info.amp, shift: info.shift } : undefined };
   });
   const categories = base.categoryNames.map((name) => ({
     name,

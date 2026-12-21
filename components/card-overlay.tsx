@@ -7,6 +7,7 @@ import { CardFace, type CardRect } from "./principle-card";
 import { RowFace } from "./principle-row";
 import { BackArrow, TooltipArrow } from "./open-card-icons";
 import { mockups } from "./mockups";
+import { BrandLogo } from "./brand-logo";
 
 // The open card. Sequence from the Figma annotations: the card text fades out quickly, then the card
 // expands to full screen while its fill darkens and blurs (ease-in-out); the title loads second, the
@@ -159,17 +160,20 @@ export function CardOverlay({ principle, bg, origin, onClosed }: { principle: Pr
               <h2 id="in-the-wild" className="font-serif text-[24px] leading-[1.2] font-normal text-primary md:text-[30px]">
                 IN THE WILD
               </h2>
-              <ul className="grid gap-4 md:grid-cols-3">
+              <ul className="grid gap-4 md:grid-cols-2">
                 {principle.examples.map((e) => (
-                  <li key={e.url} className="flex">
+                  <li key={e.url + e.site} className="flex">
                     <a
                       href={e.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full flex-col gap-2 border border-white p-4 text-[14px] leading-[1.28] font-medium transition-colors duration-200 hover:bg-white/10 focus-visible:bg-white/10"
+                      className="flex w-full items-center gap-5 rounded-[12px] bg-white/90 p-5 text-foreground transition-colors duration-200 hover:bg-white focus-visible:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
-                      <span className="text-background">{e.site}</span>
-                      <span className="text-white">{e.description}</span>
+                      <BrandLogo domain={e.domain} name={e.site} />
+                      <span className="flex flex-col gap-1">
+                        <span className="text-[16px] leading-[1.28] font-semibold">{e.site}</span>
+                        <span className="text-[16px] leading-[1.4]">{e.description}</span>
+                      </span>
                     </a>
                   </li>
                 ))}

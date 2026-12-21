@@ -4,7 +4,7 @@ import mockExamples from "@/data/examples.mock.json";
 import models from "@/data/models.json";
 
 /** A real, well-known site that uses the principle ("In the wild" on the open card). Up to 3 per principle; clicking one opens `url`. */
-export type Example = { site: string; description: string; url: string };
+export type Example = { site: string; description: string; url: string; domain?: string }; // domain: the brand's own site, used for its logo
 
 export type Principle = {
   id: number;
@@ -112,13 +112,13 @@ async function examplesFromDatabase(): Promise<Map<number, Example[]>> {
     const res = await fetch(`https://${host}/sql`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Neon-Connection-String": conn },
-      body: JSON.stringify({ query: "select principle_id, site, description, url from examples order by principle_id, position", params: [] }),
+      body: JSON.stringify({ query: "select principle_id, site, description, url, domain from examples order by principle_id, position", params: [] }),
       next: { revalidate: 60 },
     });
     if (!res.ok) return out;
-    for (const r of (await res.json()).rows as { principle_id: number; site: string; description: string; url: string }[]) {
+    for (const r of (await res.json()).rows as { principle_id: number; site: string; description: string; url: string; domain: string | null }[]) {
       const list = out.get(r.principle_id) ?? [];
-      list.push({ site: r.site, description: r.description, url: r.url });
+      list.push({ site: r.site, description: r.description, url: r.url, domain: r.domain ?? undefined });
       out.set(r.principle_id, list);
     }
   } catch {

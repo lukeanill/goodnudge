@@ -133,7 +133,7 @@ export function CardOverlay({
           style={{ opacity: hiRes ? 1 : 0 }}
         />
         <motion.div
-          className="absolute inset-0 bg-[rgba(30,30,30,0.32)] backdrop-blur-[80px]"
+          className="absolute inset-0 bg-[rgba(30,30,30,0.32)] backdrop-blur-[99px]"
           initial={{ opacity: 0 }}
           animate={{ opacity: closing ? 0 : 1 }}
           transition={closing ? t(0.5, 0.15) : t(0.6, 0.1)}
@@ -176,20 +176,27 @@ export function CardOverlay({
           >
             {/* Figma 83:2350: a chevron and BACK in Intan 24. */}
             <BackArrow className="block h-[22px] w-[12.5px] shrink-0" />
-            <span aria-hidden className="pt-1 font-serif text-[24px] leading-none uppercase">Back</span>
+            <span
+              aria-hidden
+              className="pt-1 font-serif text-[24px] leading-none uppercase"
+            >
+              Back
+            </span>
           </button>
         </motion.header>
 
-        {/* Figma OPEN (83:2293): the content column starts 136px down (24px under the 112px top bar), 1040px wide. */}
+        {/* Figma OPEN (98:3433): the content column starts 120px down, 1040px wide; 96px under the title, 120px between sections. */}
         <motion.div
-          className="mx-auto flex w-full max-w-[1040px] flex-col gap-16 px-4 pt-[calc(6.5rem+env(safe-area-inset-top))] pb-[calc(5rem+env(safe-area-inset-bottom))] md:gap-24 md:px-10 md:pt-[136px] md:pb-[120px] lg:px-0"
+          className="mx-auto flex w-full max-w-[1040px] flex-col gap-16 px-4 pt-[calc(6.5rem+env(safe-area-inset-top))] pb-[calc(5rem+env(safe-area-inset-bottom))] md:gap-24 md:px-10 md:pt-[120px] md:pb-[120px] lg:px-0"
           initial={{ opacity: 0, y: dy }}
           animate={closing ? { opacity: 0, y: dy } : { opacity: 1, y: 0 }}
           transition={closing ? t(0.2) : t(0.35, 1.15)}
         >
-          <div className="flex flex-col-reverse items-start gap-4 md:flex-row md:justify-between md:gap-6">
-            <div className="flex min-w-0 flex-col gap-1 pt-2">
-              <h1 className="font-serif text-[40px] leading-[1.2] font-normal text-primary md:text-[60px]">
+          {/* Title (Figma 98:3439): centred, the illustration above it. */}
+          <div className="flex flex-col items-center gap-6 py-6 text-center md:gap-10 md:py-10">
+            <TitleArt principle={principle} />
+            <div className="flex flex-col items-center gap-2 pt-2">
+              <h1 className="font-serif text-[44px] leading-[1.2] font-normal text-primary md:text-[72px]">
                 {principle.name}
               </h1>
               {principle.aka.length > 0 && (
@@ -201,61 +208,60 @@ export function CardOverlay({
                 {principle.description.split(" *")[0]}
               </p>
             </div>
-            <TitleArt principle={principle} />
           </div>
 
-          {principle.examples && principle.examples.length > 0 && (
-            <section
-              className="flex flex-col gap-6"
-              aria-labelledby="in-the-wild"
-            >
-              <h2 id="in-the-wild" className={HEADING}>
-                IN THE WILD
-              </h2>
-              <ul className="grid gap-4 md:grid-cols-2">
-                {principle.examples.map((e) => (
-                  <li key={e.url + e.site} className="flex">
-                    <a
-                      href={e.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex w-full items-center gap-6 rounded-[12px] bg-[#f6f4f4]/12 p-4 text-white transition-colors duration-200 hover:bg-[#f6f4f4]/20 focus-visible:bg-[#f6f4f4]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                    >
-                      <BrandLogo domain={e.domain} name={e.site} />
-                      <span className="flex min-w-0 flex-1 flex-col gap-1 text-[14px] leading-[1.28]">
-                        <span className="font-semibold text-background">
-                          {e.site}
+          <div className="flex flex-col gap-20 md:gap-[120px]">
+            {principle.examples && principle.examples.length > 0 && (
+              <section
+                className="flex flex-col gap-6 pt-6"
+                aria-labelledby="in-the-wild"
+              >
+                <h2 id="in-the-wild" className={HEADING}>
+                  IN THE WILD
+                </h2>
+                <ul className="grid gap-4 md:grid-cols-2">
+                  {principle.examples.map((e) => (
+                    <li key={e.url + e.site} className="flex">
+                      <a
+                        href={e.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex w-full items-center gap-6 rounded-[12px] bg-[#f6f4f4]/12 p-4 text-white transition-colors duration-200 hover:bg-[#f6f4f4]/20 focus-visible:bg-[#f6f4f4]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      >
+                        <BrandLogo domain={e.domain} name={e.site} />
+                        <span className="flex min-w-0 flex-1 flex-col gap-1 text-[14px] leading-[1.28]">
+                          <span className="font-semibold text-background">
+                            {e.site}
+                          </span>
+                          <span className="font-medium">{e.description}</span>
                         </span>
-                        <span className="font-medium">{e.description}</span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-          <Example
-            id="dark-example"
-            label="DARK PATTERN EXAMPLE"
-            tone="dark"
-            text={principle.darkPatternExample}
-            mockup={mockups[principle.id]?.dark}
-          />
+            <Example
+              id="dark-example"
+              label="DARK PATTERN"
+              text={principle.darkPatternExample}
+              mockup={mockups[principle.id]?.dark}
+            />
 
-          <RatingPicker
-            key={principle.id}
-            rating={principle.darkPatternRating}
-            reason={principle.darkPatternReason}
-          />
+            <RatingPicker
+              key={principle.id}
+              rating={principle.darkPatternRating}
+              reason={principle.darkPatternReason}
+            />
 
-          <Example
-            id="good-example"
-            label="GOOD NUDGE EXAMPLE"
-            tone="good"
-            text={principle.healthyExample}
-            mockup={mockups[principle.id]?.good}
-          />
+            <Example
+              id="good-example"
+              label="GOOD NUDGE"
+              text={principle.healthyExample}
+              mockup={mockups[principle.id]?.good}
+            />
+          </div>
         </motion.div>
       </div>
     </>
@@ -266,9 +272,9 @@ export function CardOverlay({
 const HEADING =
   "font-serif text-[28px] leading-[1.2] font-normal text-white md:text-[36px]";
 
-// The principle's illustration, top right of the title (Figma 92:3108: 124:116, as tall as the title block, 162px).
+// The principle's illustration, centred above the title (Figma 98:3445: 192 x 180).
 function TitleArt({ principle }: { principle: Principle }) {
-  const slot = "block h-[104px] w-[111px] shrink-0 md:h-[162px] md:w-[173px]";
+  const slot = "block h-[128px] w-[137px] shrink-0 md:h-[180px] md:w-[192px]";
   if (principle.model)
     return (
       <ModelArt
@@ -292,48 +298,32 @@ function TitleArt({ principle }: { principle: Principle }) {
   );
 }
 
-// Dark pattern / good nudge example (Figma 92:2971, 92:3080): heading, then a full-width panel with a 10px top bar,
-// the mockup on the left and the example in Intan 30px on the right.
+// Dark pattern / good nudge example (Figma 98:3469, 98:3531): "EXAMPLE" over the label, then the mockup in a faint
+// rounded box (light/xs, 80px x 40px padding) beside the example in Intan 48px.
 function Example({
   id,
   label,
-  tone,
   text,
   mockup: Mockup,
 }: {
   id: string;
   label: string;
-  tone: "dark" | "good";
   text: string;
   mockup?: React.ComponentType;
 }) {
-  const dark = tone === "dark";
   return (
     <section className="flex flex-col gap-4" aria-labelledby={id}>
-      <div className="flex min-h-[58px] items-center">
-        <h2 id={id} className={HEADING}>
-          {label}
-        </h2>
-      </div>
-      {/* The rounded panel clips the straight 10px bar. Figma's stroke sits inside the 40px top padding, hence pt 30. */}
-      <div className="overflow-hidden rounded-[16px]">
-        <div
-          className={
-            "border-t-10 px-6 pt-[30px] pb-8 md:px-8 " +
-            (dark
-              ? "border-foreground bg-[#1e1e1e]/16"
-              : "border-white bg-[#f6f4f4]/12")
-          }
-        >
-          <div className="flex flex-col items-center gap-6 md:flex-row md:gap-10 md:pr-10">
-            <div className="shrink-0 md:px-20 md:py-10">
-              <MockupSlot mockup={Mockup} />
-            </div>
-            <p className="min-w-0 flex-1 font-serif text-[24px] leading-[1.2] text-white md:text-[30px]">
-              {text}
-            </p>
-          </div>
+      <h2 id={id} className={HEADING + " flex flex-col gap-2"}>
+        <span className="text-[20px] opacity-65 md:text-[24px]">EXAMPLE</span>
+        <span>{label}</span>
+      </h2>
+      <div className="flex flex-col gap-6 py-6 md:flex-row md:items-center md:gap-10">
+        <div className="flex shrink-0 justify-center rounded-[16px] bg-[#f6f4f40f] px-10 py-10 md:px-20">
+          <MockupSlot mockup={Mockup} />
         </div>
+        <p className="min-w-0 flex-1 font-serif text-[28px] leading-[1.2] text-white md:text-[48px]">
+          {text}
+        </p>
       </div>
     </section>
   );
@@ -355,8 +345,8 @@ function RatingPicker({ rating, reason }: { rating: number; reason: string }) {
   const shown = pick === null ? null : agree ? pick : rating; // the box the tooltip hangs under
   return (
     <section className="flex flex-col gap-10" aria-labelledby="rate">
-      <h2 id="rate" className={HEADING}>
-        HOW DARK DO YOU RATE THIS EXAMPLE?
+      <h2 id="rate" className={HEADING + " max-w-[454px]"}>
+        HOW DARK DO YOU RATE THAT EXAMPLE?
       </h2>
       <div
         className="grid grid-cols-5 gap-2 md:gap-4"
@@ -374,7 +364,7 @@ function RatingPicker({ rating, reason }: { rating: number; reason: string }) {
                 aria-pressed={mine}
                 onClick={() => setPick(n)}
                 className={
-                  "flex w-full flex-col items-center justify-center gap-2 rounded-[8px] border px-1 py-6 text-center transition-colors duration-200 md:p-8 " +
+                  "flex w-full flex-col items-center justify-center gap-2 rounded-[8px] border px-1 py-6 text-center transition-colors duration-200 md:h-[200px] md:p-8 " +
                   (mine && agree
                     ? "border-transparent bg-secondary-foreground text-foreground"
                     : mine
@@ -387,7 +377,7 @@ function RatingPicker({ rating, reason }: { rating: number; reason: string }) {
                 <span className="font-serif text-[36px] leading-[1.2] md:text-[60px]">
                   {n}
                 </span>
-                <span className="w-full text-[10px] leading-[1.28] font-[450] md:text-[16px]">
+                <span className="w-full text-[10px] leading-[1.28] font-[450] md:text-[18px]">
                   {RATING_LABELS[n - 1]}
                 </span>
               </button>
@@ -442,17 +432,27 @@ function MockupSlot({ mockup: Mockup }: { mockup?: React.ComponentType }) {
       const w = Math.max(...rs.map((r) => r.right)) - o.left - left;
       if (!w || !h) return;
       const k = Math.min(200 / h, 280 / w);
-      setFit(`translate(${100 - (left + w / 2) * k}px, ${100 - (top + h / 2) * k}px) scale(${k})`);
+      setFit(
+        `translate(${100 - (left + w / 2) * k}px, ${100 - (top + h / 2) * k}px) scale(${k})`,
+      );
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(frame);
     return () => ro.disconnect();
   }, []);
-  if (!Mockup) return <div className="size-[200px] rounded-[12px] bg-[#363636]" />;
+  if (!Mockup)
+    return <div className="size-[200px] rounded-[12px] bg-[#363636]" />;
   return (
     <div className="relative size-[200px]">
-      <div ref={box} className="absolute top-0 left-0 h-[320px] w-[300px] origin-top-left" style={{ transform: fit ?? undefined, visibility: fit ? "visible" : "hidden" }}>
+      <div
+        ref={box}
+        className="absolute top-0 left-0 h-[320px] w-[300px] origin-top-left"
+        style={{
+          transform: fit ?? undefined,
+          visibility: fit ? "visible" : "hidden",
+        }}
+      >
         <Mockup />
       </div>
     </div>

@@ -28,7 +28,7 @@ const reveal = (step: number, reduce: boolean | null) => ({
   ...(reduce ? { transition: { duration: 0 } } : {}),
 });
 
-const BG_COUNT = 22; // Figma provides 22 background images; they repeat by card position.
+const BG_COUNT = 15; // Figma bg-images set (98:3432), in order top left to bottom right; it repeats by card position.
 
 export function PrinciplesBrowser({ tagline, categories, principles }: { tagline: string; categories: Category[]; principles: Principle[] }) {
   const [selected, setSelected] = useState<string[]>([]);

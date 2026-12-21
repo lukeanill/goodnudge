@@ -71,7 +71,7 @@ export function CardOverlay({
         setEdge(`rgb(${m[0]} ${m[1]} ${m[2]})`);
       } catch {}
     };
-    img.src = `/bg/bg-${String(bg).padStart(2, "0")}.jpg`;
+    img.src = `/bg/bg-${String(bg).padStart(2, "0")}.webp`;
   }, [bg]);
 
   const closing = phase === "closing";
@@ -114,8 +114,8 @@ export function CardOverlay({
       >
         {/* Base layer: the same image the card in the grid already shows (cached), so there is never a flash of flat colour. */}
         <img
-          src={`/bg/bg-${num}.jpg`}
-          srcSet={`/bg/bg-${num}.jpg 1x, /bg/bg-${num}@2x.jpg 2x, /bg/bg-${num}@3x.jpg 3x`}
+          src={`/bg/bg-${num}.webp`}
+          srcSet={`/bg/bg-${num}.webp 1x, /bg/bg-${num}@2x.webp 2x, /bg/bg-${num}@3x.webp 3x`}
           alt=""
           decoding="async"
           className="pointer-events-none absolute inset-0 size-full object-cover"
@@ -125,7 +125,7 @@ export function CardOverlay({
           ref={(el) => {
             if (el?.complete && el.naturalWidth) setHiRes(true);
           }}
-          src={`/bg/bg-${num}@3x.jpg`}
+          src={`/bg/bg-${num}@3x.webp`}
           alt=""
           decoding="async"
           onLoad={() => setHiRes(true)}

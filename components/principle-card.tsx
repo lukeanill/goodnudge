@@ -64,11 +64,11 @@ export function CardFace({
     >
       {withBg && (
         <img
-          src={`/bg/bg-${num}.jpg`}
-          srcSet={`/bg/bg-${num}.jpg 1x, /bg/bg-${num}@2x.jpg 2x, /bg/bg-${num}@3x.jpg 3x`}
+          src={`/bg/bg-${num}.webp`}
+          srcSet={`/bg/bg-${num}.webp 1x, /bg/bg-${num}@2x.webp 2x, /bg/bg-${num}@3x.webp 3x`}
           alt=""
           width={468}
-          height={460}
+          height={620}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
           className="pointer-events-none absolute inset-0 size-full object-cover"

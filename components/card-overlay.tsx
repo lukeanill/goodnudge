@@ -167,11 +167,11 @@ export function CardOverlay({ principle, bg, origin, onClosed }: { principle: Pr
                       href={e.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center gap-5 rounded-[12px] bg-white/90 p-5 text-foreground transition-colors duration-200 hover:bg-white focus-visible:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className="flex w-full items-center gap-5 rounded-[12px] bg-white/12 p-5 text-white transition-colors duration-200 hover:bg-white/20 focus-visible:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       <BrandLogo domain={e.domain} name={e.site} />
                       <span className="flex flex-col gap-1">
-                        <span className="text-[16px] leading-[1.28] font-semibold">{e.site}</span>
+                        <span className="text-[16px] leading-[1.28] font-semibold text-primary">{e.site}</span>
                         <span className="text-[16px] leading-[1.4]">{e.description}</span>
                       </span>
                     </a>

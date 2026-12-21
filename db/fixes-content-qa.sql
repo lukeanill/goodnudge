@@ -206,4 +206,38 @@ update examples set description = 'Places ovens near the front of its shops so t
 -- #40 Singapore Airlines: US spelling like the rest
 update examples set description = 'Uses a signature scent, Batik Flora, in its lounges and service centers to evoke a warm welcome.' where principle_id = 40 and position = 2 and description = 'Uses a signature scent, Batik Flora, in lounges and service centres to evoke its warm welcome.';
 
+-- Replacement examples for the weak ones the QA found (researched and approved)
+-- #2 Decoy Effect: Wendy's
+update examples set site = 'Wendy''s', description = 'Prices a medium combo a dollar above a small, while the large costs only 50 cents more than the medium.', url = 'https://www.yahoo.com/lifestyle/articles/clever-way-fast-food-chains-234000067.html', domain = 'wendys.com' where principle_id = 2 and position = 1;
+
+-- #2 Decoy Effect: Plusnet
+update examples set site = 'Plusnet', description = 'Lists a Full Fibre 300 package identical to Full Fibre 500 except for slower guaranteed speeds.', url = 'https://www.which.co.uk/policy-and-insight/article/decoy-offers-and-consumer-choice-arLiU9B2jXYW', domain = 'plus.net' where principle_id = 2 and position = 2;
+
+-- #4 Price Relativity: CarGurus
+update examples set site = 'CarGurus', description = 'Rates each used-car listing from Great Deal to Overpriced by comparing its price with comparable cars nearby.', url = 'https://www.cargurus.com/about/how-cargurus-works', domain = 'cargurus.com' where principle_id = 4 and position = 2;
+
+-- #18 Sunk Cost Fallacy: Call of Duty
+update examples set site = 'Call of Duty', description = 'Sells a premium Battle Pass whose rewards players unlock with XP they earn as they keep playing.', url = 'https://support.activision.com/black-ops-7/articles/black-ops-7-battle-pass', domain = 'callofduty.com' where principle_id = 18 and position = 1;
+
+-- #24 Reciprocity: Wikipedia
+update examples set site = 'Wikipedia', description = 'Asks readers to donate if the free encyclopedia has given them $5 worth of knowledge.', url = 'https://donate.wikimedia.org/', domain = 'wikipedia.org' where principle_id = 24 and position = 1;
+
+-- #30 Endowed Progress Effect: Delta Air Lines
+update examples set site = 'Delta Air Lines', description = 'Gives some co-brand cardmembers a $2,500 MQD Headstart toward Medallion status each year.', url = 'https://www.americanexpress.com/en-us/credit-cards/credit-intel/mqd-headstart-and-boost/', domain = 'delta.com' where principle_id = 30 and position = 1;
+
+-- #35 Peak-End Rule: KLM
+update examples set site = 'KLM', description = 'Gives business class passengers a Delft Blue miniature house filled with genever at the end of each flight.', url = 'https://www.point.me/insights/klm-business-class-what-its-like-and-how-to-fly-for-less/', domain = 'klm.com' where principle_id = 35 and position = 1;
+
+-- #36 Serial Position Effect: California Secretary of State
+update examples set site = 'California Secretary of State', description = 'Rotates the order of candidates on statewide ballots so each gets more than one chance at the top.', url = 'https://www.sos.ca.gov/elections/randomized-alphabet', domain = 'sos.ca.gov' where principle_id = 36 and position = 2;
+
+-- #43 Labor Illusion: ChatGPT
+update examples set site = 'ChatGPT', description = 'Lets users follow a deep research task''s progress as it runs, then shows an activity history of the work.', url = 'https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt', domain = 'chatgpt.com' where principle_id = 43 and position = 2;
+
+-- #28 Exclusivity: Raya
+update examples set site = 'Raya', description = 'Runs as a private membership community that people must apply to join.', url = 'https://rayatheapp.com/', domain = 'rayatheapp.com' where principle_id = 28 and position = 1;
+
+-- #40 Priming: Whole Foods Market
+update examples set site = 'Whole Foods Market', description = 'Greets shoppers with fresh flowers as they walk in, a cue that signals the food is fresh too.', url = 'https://wtop.com/business-finance/2022/07/the-surprising-reason-supermarkets-sell-flowers/', domain = 'wholefoodsmarket.com' where principle_id = 40 and position = 2;
+
 commit;

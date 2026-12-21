@@ -49,7 +49,7 @@ export function TestYourDesign() {
       <DrawerTrigger asChild>
         <button
           type="button"
-          className="pointer-events-auto inline-flex h-11 cursor-pointer items-center justify-center gap-1 rounded-full bg-primary-foreground bg-[linear-gradient(#f6f4f41f,#f6f4f41f)] px-3 font-serif text-[15px] leading-[1.4] whitespace-nowrap text-[#f6edea] uppercase max-sm:shadow-[0_8px_24px_rgba(129,41,97,0.16)]"
+          className="pointer-events-auto inline-flex h-11 cursor-pointer items-center justify-center gap-1 rounded-full bg-primary-foreground bg-[linear-gradient(#f6f4f41f,#f6f4f41f)] px-3 font-serif text-[15px] leading-none whitespace-nowrap text-[#f6edea] uppercase max-sm:shadow-[0_8px_24px_rgba(129,41,97,0.16)]"
         >
           <img src="/brand/spark-tab.svg" alt="" width={16} height={16} className="block size-4" />
           Test your design

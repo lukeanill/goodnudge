@@ -228,7 +228,8 @@ export function PrinciplesBrowser({ tagline, categories, principles }: { tagline
               animate={{ opacity: glass ? 1 : 0 }}
               transition={reduce ? { duration: 0 } : { duration: 0.18, ease: "easeOut" }}
             >
-              <GlassLayer weight="heavy" tone="light" tint="rgba(247,202,231,0.6)" radius={22} />
+              {/* Tint is the Figma token light/xl (#f6f4f4 at 96%). */}
+              <GlassLayer weight="heavy" tone="light" tint="rgba(246,244,244,0.96)" radius={22} />
             </motion.div>
           )}
           {/* "Filter by" fades out as the row heads for the tray and is taken out of the flow there, so the tray hugs the filters. */}

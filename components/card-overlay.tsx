@@ -324,16 +324,7 @@ function Example({
         >
           <div className="flex flex-col items-center gap-6 md:flex-row md:gap-10 md:pr-10">
             <div className="shrink-0 md:px-20 md:py-10">
-              {/* The mockups are drawn for a 300 x 320 box; scaled to fit Figma's 200 x 200 slot. */}
-              <div className="relative size-[200px] overflow-hidden">
-                <div className="absolute top-0 left-1/2 h-[320px] w-[300px] origin-top -translate-x-1/2 scale-[0.625]">
-                  {Mockup ? (
-                    <Mockup />
-                  ) : (
-                    <div className="size-full rounded-[12px] bg-[#363636]" />
-                  )}
-                </div>
-              </div>
+              <MockupSlot mockup={Mockup} />
             </div>
             <p className="min-w-0 flex-1 font-serif text-[24px] leading-[1.2] text-white md:text-[30px]">
               {text}
@@ -421,5 +412,46 @@ function RatingPicker({ rating, reason }: { rating: number; reason: string }) {
       </div>
       <div className={pick === null ? "h-0" : "h-20"} aria-hidden />
     </section>
+  );
+}
+
+// Figma's 200 x 200 illustration slot. The mockups are drawn for a 300 x 320 box with space around the drawing, so scaling the box
+// would leave the drawing small. Instead, measure the drawing itself and scale it until it is 200px tall (or 280px wide, whichever
+// comes first), centred in the slot. Measured with the scale switched off, and again whenever the drawing resizes (e.g. when fonts load).
+function MockupSlot({ mockup: Mockup }: { mockup?: React.ComponentType }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState<string | null>(null);
+  useEffect(() => {
+    const frame = box.current?.firstElementChild as HTMLElement | null;
+    if (!frame) return;
+    const measure = () => {
+      const el = box.current;
+      const kids = Array.from(frame.children);
+      if (!el || !kids.length) return;
+      const prev = el.style.transform;
+      el.style.transform = "none"; // measure unscaled
+      const o = el.getBoundingClientRect();
+      const rs = kids.map((k) => k.getBoundingClientRect());
+      el.style.transform = prev;
+      const top = Math.min(...rs.map((r) => r.top)) - o.top;
+      const left = Math.min(...rs.map((r) => r.left)) - o.left;
+      const h = Math.max(...rs.map((r) => r.bottom)) - o.top - top;
+      const w = Math.max(...rs.map((r) => r.right)) - o.left - left;
+      if (!w || !h) return;
+      const k = Math.min(200 / h, 280 / w);
+      setFit(`translate(${100 - (left + w / 2) * k}px, ${100 - (top + h / 2) * k}px) scale(${k})`);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(frame);
+    return () => ro.disconnect();
+  }, []);
+  if (!Mockup) return <div className="size-[200px] rounded-[12px] bg-[#363636]" />;
+  return (
+    <div className="relative size-[200px]">
+      <div ref={box} className="absolute top-0 left-0 h-[320px] w-[300px] origin-top-left" style={{ transform: fit ?? undefined, visibility: fit ? "visible" : "hidden" }}>
+        <Mockup />
+      </div>
+    </div>
   );
 }

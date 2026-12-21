@@ -8,6 +8,7 @@ import { RowFace } from "./principle-row";
 import { BackArrow, TooltipArrow } from "./open-card-icons";
 import { mockups } from "./mockups";
 import { BrandLogo } from "./brand-logo";
+import { ModelArt } from "./model-art";
 
 // The open card. Sequence from the Figma annotations: the card text fades out quickly, then the card
 // expands to full screen while its fill darkens and blurs (ease-in-out); the title loads second, the
@@ -26,10 +27,23 @@ const inset = (r: CardRect, vp: Vp, radius: number) => ({
   borderRadius: radius,
 });
 
-export function CardOverlay({ principle, bg, origin, onClosed }: { principle: Principle; bg: number; origin: CardRect; onClosed: () => void }) {
+export function CardOverlay({
+  principle,
+  bg,
+  origin,
+  onClosed,
+}: {
+  principle: Principle;
+  bg: number;
+  origin: CardRect;
+  onClosed: () => void;
+}) {
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState<Phase>("opening");
-  const [vp] = useState<Vp>(() => ({ w: window.innerWidth, h: window.innerHeight }));
+  const [vp] = useState<Vp>(() => ({
+    w: window.innerWidth,
+    h: window.innerHeight,
+  }));
   const [hiRes, setHiRes] = useState(false);
   const [closeRect, setCloseRect] = useState<CardRect | null>(null);
   const scroller = useRef<HTMLDivElement>(null);
@@ -64,7 +78,8 @@ export function CardOverlay({ principle, bg, origin, onClosed }: { principle: Pr
   const isRow = origin.kind === "row";
   const radius = isRow ? 8 : (12 * origin.width) / 309; // the card's (or row's) own corner radius
   const dy = reduce ? 0 : 12;
-  const t = (duration: number, delay = 0) => (reduce ? { duration: 0 } : { duration, delay, ease: EASE });
+  const t = (duration: number, delay = 0) =>
+    reduce ? { duration: 0 } : { duration, delay, ease: EASE };
   const face = closing && closeRect ? closeRect : origin;
   const num = String(bg).padStart(2, "0");
 
@@ -72,7 +87,11 @@ export function CardOverlay({ principle, bg, origin, onClosed }: { principle: Pr
     if (phase !== "open") return;
     const el = document.querySelector(`[data-card="${principle.id}"]`);
     const r = el?.getBoundingClientRect();
-    setCloseRect(r ? { top: r.top, left: r.left, width: r.width, height: r.height } : origin);
+    setCloseRect(
+      r
+        ? { top: r.top, left: r.left, width: r.width, height: r.height }
+        : origin,
+    );
     setPhase("closing");
   };
 
@@ -126,38 +145,69 @@ export function CardOverlay({ principle, bg, origin, onClosed }: { principle: Pr
           animate={{ opacity: closing ? 1 : 0 }}
           transition={closing ? t(0.15, 0.5) : t(0.15)}
         >
-          {isRow ? <RowFace principle={principle} tone={origin.alt ? "solid-alt" : "solid-plain"} /> : <CardFace principle={principle} bg={bg} withBg={false} fill />}
+          {isRow ? (
+            <RowFace
+              principle={principle}
+              tone={origin.alt ? "solid-alt" : "solid-plain"}
+            />
+          ) : (
+            <CardFace principle={principle} bg={bg} withBg={false} fill />
+          )}
         </motion.div>
       </motion.div>
 
       {/* Title and content: fixed to the screen, so they never shift while the card is still growing. */}
-      <div ref={scroller} className="fixed inset-0 z-[51] overflow-y-auto overscroll-contain" style={{ pointerEvents: phase === "open" ? "auto" : "none" }}>
+      <div
+        ref={scroller}
+        className="fixed inset-0 z-[51] overflow-y-auto overscroll-contain"
+        style={{ pointerEvents: phase === "open" ? "auto" : "none" }}
+      >
         <motion.header
           className="absolute inset-x-0 top-0 z-10 flex items-center px-4 pt-[calc(1.5rem+env(safe-area-inset-top))] md:px-10"
           initial={{ opacity: 0, y: dy }}
           animate={closing ? { opacity: 0, y: dy } : { opacity: 1, y: 0 }}
           transition={closing ? t(0.2) : t(0.35, 0.5)}
         >
-          <button type="button" onClick={close} aria-label="Back to all principles" className="cursor-pointer text-background">
+          <button
+            type="button"
+            onClick={close}
+            aria-label="Back to all principles"
+            className="cursor-pointer text-background"
+          >
             <BackArrow className="block h-auto w-[133px]" />
           </button>
         </motion.header>
 
+        {/* Figma OPEN (83:2050): the card has 40px padding and its content column another 80px, so content starts 120px in, 1040px wide. */}
         <motion.div
-          className="mx-auto flex w-full max-w-[1040px] flex-col gap-16 px-4 pt-[calc(6.5rem+env(safe-area-inset-top))] pb-[calc(5rem+env(safe-area-inset-bottom))] md:gap-20 md:px-10 md:pt-[120px] lg:px-0"
+          className="mx-auto flex w-full max-w-[1040px] flex-col gap-16 px-4 pt-[calc(6.5rem+env(safe-area-inset-top))] pb-[calc(5rem+env(safe-area-inset-bottom))] md:gap-24 md:px-10 md:pt-[120px] md:pb-[120px] lg:px-0"
           initial={{ opacity: 0, y: dy }}
           animate={closing ? { opacity: 0, y: dy } : { opacity: 1, y: 0 }}
           transition={closing ? t(0.2) : t(0.35, 1.15)}
         >
-          <div className="flex flex-col gap-1">
-            <h1 className="pt-2 font-serif text-[40px] leading-[1.2] font-normal text-primary md:text-[60px]">{principle.name}</h1>
-            {principle.aka.length > 0 && <p className="text-[16px] leading-[1.4] font-semibold text-background">A.K.A. {principle.aka.join(", ")}</p>}
-            <p className="max-w-[463px] pt-3 text-[16px] leading-[1.28] text-white">{principle.description.split(" *")[0]}</p>
+          <div className="flex flex-col-reverse items-start gap-4 md:flex-row md:justify-between md:gap-6">
+            <div className="flex min-w-0 flex-col gap-1 pt-2">
+              <h1 className="font-serif text-[40px] leading-[1.2] font-normal text-white md:text-[60px]">
+                {principle.name}
+              </h1>
+              {principle.aka.length > 0 && (
+                <p className="text-[16px] leading-[1.4] font-semibold text-white">
+                  A.K.A. {principle.aka.join(", ")}
+                </p>
+              )}
+              <p className="max-w-[463px] pt-3 text-[16px] leading-[1.28] font-[450] text-white">
+                {principle.description.split(" *")[0]}
+              </p>
+            </div>
+            <TitleArt principle={principle} />
           </div>
 
           {principle.examples && principle.examples.length > 0 && (
-            <section className="flex flex-col gap-6" aria-labelledby="in-the-wild">
-              <h2 id="in-the-wild" className="font-serif text-[24px] leading-[1.2] font-normal text-primary md:text-[30px]">
+            <section
+              className="flex flex-col gap-6"
+              aria-labelledby="in-the-wild"
+            >
+              <h2 id="in-the-wild" className={HEADING}>
                 IN THE WILD
               </h2>
               <ul className="grid gap-4 md:grid-cols-2">
@@ -167,12 +217,14 @@ export function CardOverlay({ principle, bg, origin, onClosed }: { principle: Pr
                       href={e.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center gap-5 rounded-[12px] bg-white/12 p-5 text-white transition-colors duration-200 hover:bg-white/20 focus-visible:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className="flex w-full items-center gap-6 rounded-[12px] bg-[#f6f4f4]/12 p-4 text-white transition-colors duration-200 hover:bg-[#f6f4f4]/20 focus-visible:bg-[#f6f4f4]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       <BrandLogo domain={e.domain} name={e.site} />
-                      <span className="flex flex-col gap-1">
-                        <span className="text-[16px] leading-[1.28] font-semibold text-primary">{e.site}</span>
-                        <span className="text-[16px] leading-[1.4]">{e.description}</span>
+                      <span className="flex min-w-0 flex-1 flex-col gap-1 text-[14px] leading-[1.28]">
+                        <span className="font-semibold text-background">
+                          {e.site}
+                        </span>
+                        <span className="font-medium">{e.description}</span>
                       </span>
                     </a>
                   </li>
@@ -181,57 +233,142 @@ export function CardOverlay({ principle, bg, origin, onClosed }: { principle: Pr
             </section>
           )}
 
-          <section className="flex flex-col gap-6" aria-labelledby="examples">
-            <h2 id="examples" className="font-serif text-[20px] leading-[1.2] font-normal text-primary md:text-[24px]">
-              EXAMPLES
-            </h2>
-            <div className="grid gap-8 md:grid-cols-2 md:gap-4">
-              <Column label="DARK PATTERN" tone="dark" text={principle.darkPatternExample} mockup={mockups[principle.id]?.dark} />
-              <Column label="GOOD NUDGE" tone="good" text={principle.healthyExample} mockup={mockups[principle.id]?.good} />
-            </div>
-          </section>
+          <Example
+            id="dark-example"
+            label="DARK PATTERN EXAMPLE"
+            tone="dark"
+            text={principle.darkPatternExample}
+            mockup={mockups[principle.id]?.dark}
+          />
 
-          <RatingPicker key={principle.id} rating={principle.darkPatternRating} reason={principle.darkPatternReason} />
+          <RatingPicker
+            key={principle.id}
+            rating={principle.darkPatternRating}
+            reason={principle.darkPatternReason}
+          />
+
+          <Example
+            id="good-example"
+            label="GOOD NUDGE EXAMPLE"
+            tone="good"
+            text={principle.healthyExample}
+            mockup={mockups[principle.id]?.good}
+          />
         </motion.div>
-
       </div>
-
     </>
   );
 }
 
-// One column of the open card: heading, example illustration, example text.
-function Column({ label, tone, text, mockup: Mockup }: { label: string; tone: "dark" | "good"; text: string; mockup?: React.ComponentType }) {
-  const dark = tone === "dark";
+// Section headings (Figma sec/reg/h4): Intan 36px, white. Figma sets each in a 58px-tall row, so the text sits 7.5px lower than its top.
+const HEADING =
+  "font-serif text-[28px] leading-[1.2] font-normal text-white md:text-[36px]";
+
+// The principle's illustration, top right of the title (Figma 92:3108: 124:116, as tall as the title block, 162px).
+function TitleArt({ principle }: { principle: Principle }) {
+  const slot = "block h-[104px] w-[111px] shrink-0 md:h-[162px] md:w-[173px]";
+  if (principle.model)
+    return (
+      <ModelArt
+        model={principle.model}
+        id={principle.id}
+        live
+        className={slot}
+      />
+    );
+  if (!principle.image) return null;
+  // eslint-disable-next-line @next/next/no-img-element
   return (
-    <div className="flex flex-col gap-2">
-      <h3 className={"font-serif text-[32px] leading-[1.2] font-normal md:text-[48px] " + (dark ? "text-foreground" : "text-white")}>{label}</h3>
-      <div
-        className={
-          "flex flex-1 flex-col items-center gap-10 border-t-10 px-8 pt-10 pb-8 " +
-          (dark ? "border-foreground bg-foreground/16" : "border-white bg-white/8")
-        }
-      >
-        <div className="flex h-[320px] w-[300px] max-w-full items-center justify-center overflow-hidden rounded-[12px]">{Mockup ? <Mockup /> : <div className="size-full rounded-[12px] bg-[#363636]" />}</div>
-        <p className={"w-full text-[18px] leading-[1.4] " + (dark ? "text-white" : "text-foreground")}>{text}</p>
-      </div>
-    </div>
+    <img
+      src={principle.image.src}
+      alt=""
+      width={principle.image.w}
+      height={principle.image.h}
+      className={"pointer-events-none object-contain " + slot}
+    />
   );
 }
 
-// "How dark do you rate this example?" Pick 1 to 5; then we show our own score. Same score: "We agree!". Different: our box turns purple.
-// Labels are placeholders for the Figma "Label" text.
-const RATING_LABELS = ["Pushy", "Sneaky", "Misleading", "Manipulative", "Predatory"];
+// Dark pattern / good nudge example (Figma 92:2971, 92:3080): heading, then a full-width panel with a 10px top bar,
+// the mockup on the left and the example in Intan 30px on the right.
+function Example({
+  id,
+  label,
+  tone,
+  text,
+  mockup: Mockup,
+}: {
+  id: string;
+  label: string;
+  tone: "dark" | "good";
+  text: string;
+  mockup?: React.ComponentType;
+}) {
+  const dark = tone === "dark";
+  return (
+    <section className="flex flex-col gap-4" aria-labelledby={id}>
+      <div className="flex min-h-[58px] items-center">
+        <h2 id={id} className={HEADING}>
+          {label}
+        </h2>
+      </div>
+      {/* The rounded panel clips the straight 10px bar. Figma's stroke sits inside the 40px top padding, hence pt 30. */}
+      <div className="overflow-hidden rounded-[16px]">
+        <div
+          className={
+            "border-t-10 px-6 pt-[30px] pb-8 md:px-8 " +
+            (dark
+              ? "border-foreground bg-[#1e1e1e]/16"
+              : "border-white bg-[#f6f4f4]/12")
+          }
+        >
+          <div className="flex flex-col items-center gap-6 md:flex-row md:gap-10 md:pr-10">
+            <div className="shrink-0 md:px-20 md:py-10">
+              {/* The mockups are drawn for a 300 x 320 box; scaled to fit Figma's 200 x 200 slot. */}
+              <div className="relative size-[200px] overflow-hidden">
+                <div className="absolute top-0 left-1/2 h-[320px] w-[300px] origin-top -translate-x-1/2 scale-[0.625]">
+                  {Mockup ? (
+                    <Mockup />
+                  ) : (
+                    <div className="size-full rounded-[12px] bg-[#363636]" />
+                  )}
+                </div>
+              </div>
+            </div>
+            <p className="min-w-0 flex-1 font-serif text-[24px] leading-[1.2] text-white md:text-[30px]">
+              {text}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// "How dark do you rate this example?" (Figma 83:2208 default, 83:2331 we differ, 83:2409 we agree).
+// Pick 1 to 5. Your pick turns white; if our score differs, our box turns orange (primary-foreground under a 32% dark layer)
+// and the tooltip says "We scored N". If they match, your box turns pink and the tooltip says "We agree!".
+const RATING_LABELS = [
+  "Pushy",
+  "Sneaky",
+  "Misleading",
+  "Manipulative",
+  "Predatory",
+];
 function RatingPicker({ rating, reason }: { rating: number; reason: string }) {
   const [pick, setPick] = useState<number | null>(null);
   const agree = pick === rating;
   const shown = pick === null ? null : agree ? pick : rating; // the box the tooltip hangs under
   return (
     <section className="flex flex-col gap-10" aria-labelledby="rate">
-      <h2 id="rate" className="font-serif text-[20px] leading-[1.2] font-normal text-primary md:text-[24px]">
+      <h2 id="rate" className={HEADING}>
         HOW DARK DO YOU RATE THIS EXAMPLE?
       </h2>
-      <div className="grid grid-cols-5 gap-2 md:gap-4" role="group" aria-labelledby="rate">
+      <div
+        className="grid grid-cols-5 gap-2 md:gap-4"
+        role="group"
+        aria-labelledby="rate"
+      >
         {[1, 2, 3, 4, 5].map((n) => {
           const mine = pick === n;
           const ours = pick !== null && !agree && n === rating;
@@ -243,25 +380,38 @@ function RatingPicker({ rating, reason }: { rating: number; reason: string }) {
                 aria-pressed={mine}
                 onClick={() => setPick(n)}
                 className={
-                  "flex w-full flex-col items-center justify-center gap-2 border p-2 py-6 text-center transition-colors duration-200 md:p-8 " +
-                  (mine ? "border-white bg-white text-foreground" : ours ? "border-secondary bg-secondary text-white" : "border-white text-white enabled:cursor-pointer enabled:hover:bg-white/10")
+                  "flex w-full flex-col items-center justify-center gap-2 rounded-[8px] border px-1 py-6 text-center transition-colors duration-200 md:p-8 " +
+                  (mine && agree
+                    ? "border-transparent bg-secondary-foreground text-foreground"
+                    : mine
+                      ? "border-white bg-white text-foreground"
+                      : ours
+                        ? "border-transparent bg-primary-foreground bg-[linear-gradient(#1e1e1e52,#1e1e1e52)] text-white"
+                        : "border-white text-white enabled:cursor-pointer enabled:hover:bg-white/10")
                 }
               >
-                <span className="font-serif text-[36px] leading-[1.2] md:text-[60px]">{n}</span>
-                <span className="text-[12px] leading-[1.28] md:text-[16px]">{RATING_LABELS[n - 1]}</span>
+                <span className="font-serif text-[36px] leading-[1.2] md:text-[60px]">
+                  {n}
+                </span>
+                <span className="w-full text-[10px] leading-[1.28] font-[450] md:text-[16px]">
+                  {RATING_LABELS[n - 1]}
+                </span>
               </button>
               {shown === n && (
+                // Figma Tooltip (83:2358): 8px left of the box and 8px up into it, arrow 16px in from the left.
                 <motion.div
                   role="status"
-                  className="absolute top-full left-0 z-10 mt-3 w-[min(260px,70vw)] max-md:right-0 max-md:left-auto"
+                  className="absolute top-full left-[-8px] z-10 -mt-2 w-[min(260px,70vw)] drop-shadow-[40px_40px_40px_#2222223d] max-md:right-[-8px] max-md:left-auto"
                   initial={{ opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <TooltipArrow className="absolute -top-[12px] left-6 block h-[12px] w-[16px] text-foreground max-md:right-6 max-md:left-auto" />
-                  <div className="rounded-[12px] bg-foreground p-3 shadow-[0_24px_40px_rgba(34,34,34,0.24)]">
-                    <p className={"text-[14px] leading-[1.6] font-bold " + (agree ? "text-primary" : "text-white")}>{agree ? "We agree!" : `We scored ${rating}`}</p>
-                    <p className="text-[14px] leading-[1.6] font-medium text-white">{reason}</p>
+                  <TooltipArrow className="block h-[12px] w-[16px] translate-x-4 text-foreground max-md:mr-4 max-md:ml-auto max-md:translate-x-0" />
+                  <div className="flex flex-col gap-0.5 rounded-[12px] bg-foreground p-4 text-[14px] leading-[1.4]">
+                    <p className="font-semibold text-background">
+                      {agree ? "We agree!" : `We scored ${rating}`}
+                    </p>
+                    <p className="font-[450] text-white">{reason}</p>
                   </div>
                 </motion.div>
               )}
@@ -269,7 +419,7 @@ function RatingPicker({ rating, reason }: { rating: number; reason: string }) {
           );
         })}
       </div>
-      <div className={pick === null ? "h-0" : "h-24"} aria-hidden />
+      <div className={pick === null ? "h-0" : "h-20"} aria-hidden />
     </section>
   );
 }

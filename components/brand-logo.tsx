@@ -22,7 +22,7 @@ export function BrandLogo({ domain, name }: { domain?: string; name: string }) {
 
   if (i >= sources.length) {
     return (
-      <span aria-hidden className="flex size-12 shrink-0 items-center justify-center rounded-[10px] bg-white/15 font-serif text-[24px] leading-none text-white">
+      <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-[8px] bg-white/15 font-serif text-[20px] leading-none text-white">
         {name.trim().charAt(0).toUpperCase()}
       </span>
     );
@@ -34,11 +34,11 @@ export function BrandLogo({ domain, name }: { domain?: string; name: string }) {
       key={sources[i]}
       src={sources[i]}
       alt=""
-      width={48}
-      height={48}
+      width={40}
+      height={40}
       loading="lazy"
       onError={() => setI((n) => n + 1)}
-      className="size-12 shrink-0 object-contain"
+      className="size-10 shrink-0 object-contain"
     />
   );
 }

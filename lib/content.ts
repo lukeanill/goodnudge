@@ -1,6 +1,5 @@
 import data from "@/data/behavioral_principles.json";
 import visuals from "@/data/visuals.json";
-import mockExamples from "@/data/examples.mock.json";
 import models from "@/data/models.json";
 
 /** A real, well-known site that uses the principle ("In the wild" on the open card). Up to 3 per principle; clicking one opens `url`. */
@@ -133,8 +132,8 @@ async function examplesFromDatabase(): Promise<Map<number, Example[]>> {
 export async function getContent(): Promise<Content> {
   const images = visuals as Record<string, { src: string; w: number; h: number }>;
   const [db, fromDb] = await Promise.all([fromDatabase(), examplesFromDatabase()]);
-  // PROTOTYPE: until the examples table is filled, every card shows placeholder examples (data/examples.mock.json). Delete this line and the file to go live.
-  const examples = fromDb.size > 0 ? fromDb : new Map(Object.entries(mockExamples as Record<string, Example[]>).map(([id, list]) => [Number(id), list]));
+  // From the examples table (db/examples.sql). A principle with no rows, or a database that can't be reached, hides "In the wild".
+  const examples = fromDb;
   const base = db ?? {
     title: data.title,
     scale: data.darkPatternScale,

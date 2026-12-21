@@ -14,6 +14,8 @@ import { LayoutToggle, type Layout } from "./layout-toggle";
 import { CardOverlay } from "./card-overlay";
 import { Footer } from "./footer";
 import { TestYourDesign } from "./test-your-design";
+import { TestYourDesignBlock } from "./test-your-design-block";
+import { ControlLabel, ControlPill } from "./control-pill";
 
 // Page-load reveal, in four steps: logo, tagline, (Test your design + tabs + toggle together), cards as one block. Each is the library's
 // Effect (slide up + fade on the default spring, stiffness 200 / damping 20: the Storybook "Effect" story), STEP ms apart.
@@ -135,21 +137,32 @@ export function PrinciplesBrowser({ tagline, categories, principles }: { tagline
       {/* Top right, 40px in from the edges (Figma). On phones it is a pill fixed 24px above the bottom edge, centred. */}
       <Effect
         {...reveal(2, reduce)}
-        className="absolute top-4 right-4 max-sm:fixed max-sm:top-auto max-sm:right-0 max-sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] max-sm:left-0 max-sm:z-20 max-sm:mx-auto max-sm:w-fit md:top-10 md:right-10"
+        className="absolute top-4 right-4 max-sm:fixed max-sm:top-auto max-sm:right-0 max-sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] max-sm:left-0 max-sm:z-20 max-sm:mx-auto max-sm:w-fit md:top-10 md:right-10 lg:right-[50px]"
       >
         <TestYourDesign />
       </Effect>
-      <header className="content flex flex-col items-start">
+      <header className="content flex flex-col items-start lg:pt-8">
         <Effect {...reveal(0, reduce)} className="w-full">
           <Logo className="block h-auto w-[507.892px] max-w-full text-primary-foreground min-[1280px]:w-[52.907%]" />
         </Effect>
-        <Effect {...reveal(1, reduce)} className="mt-6">
-          <p className="min-h-[26px] max-w-[640px] text-[16px] leading-[1.6] font-medium tracking-normal text-foreground max-sm:text-[18px] max-sm:leading-[29px] max-sm:font-normal">{tagline}</p>
+        <Effect {...reveal(1, reduce)} className="mt-6 sm:mt-8">
+          {/* Figma: Intan h4 (29px), the brand orange, two lines at 960 wide. */}
+          <p className="font-serif text-[22px] leading-[1.2] font-normal text-[#fe5e1e] uppercase sm:text-[29px]">{tagline}</p>
         </Effect>
       </header>
 
-      {/* Marks where the tabs rest; 24px (64px from tablet up) below the tagline in total. */}
-      <div ref={sentinel} aria-hidden className="pointer-events-none h-px mt-[39px] md:mt-[63px]" />
+      {/* "show as" row, 48px under the tagline (Figma 96:2708). Phones use the Categories row below instead. */}
+      <Effect asChild {...reveal(2, reduce)}>
+        <div role="group" aria-label="Show as" className="content mt-12 flex items-center gap-1 max-sm:hidden">
+          <ControlLabel>show as</ControlLabel>
+          {(["cards", "table"] as const).map((l) => (
+            <ControlPill key={l} label={l} pressed={layout === l} onClick={() => changeLayout(l)} />
+          ))}
+        </div>
+      </Effect>
+
+      {/* Marks where the filter row rests: 4px under "show as" (phones: 40px under the tagline). */}
+      <div ref={sentinel} aria-hidden className="pointer-events-none mt-[39px] h-px sm:mt-[3px]" />
 
       {/* Phones (Figma mobile): one row with a Categories button (an X while the chips are open) and the layout toggle; the chips open
           below as a scrolling row. It scrolls with the page (no fixed bar on phones). */}
@@ -201,11 +214,11 @@ export function PrinciplesBrowser({ tagline, categories, principles }: { tagline
       </Effect>
 
       <Effect asChild {...reveal(2, reduce)}>
-      <nav className="content sticky top-6 z-10 flex h-9 items-start max-sm:hidden">
+      <nav aria-label="Filters" className="content sticky top-6 z-10 flex h-8 items-start max-sm:hidden">
         <motion.div
           layout={morphing ? "position" : false}
           transition={transition}
-          className={"relative flex max-w-full items-center " + (stuck ? "mx-auto -my-1 w-fit gap-2 rounded-full p-1" : "w-full justify-between gap-4")}
+          className={"relative flex max-w-full items-center " + (stuck ? "mx-auto -my-1 w-fit gap-1 rounded-full p-1" : "w-full gap-1")}
         >
           {(stuck || glass) && (
             <motion.div
@@ -218,35 +231,24 @@ export function PrinciplesBrowser({ tagline, categories, principles }: { tagline
               <GlassLayer weight="heavy" tone="light" tint="rgba(247,202,231,0.6)" radius={22} />
             </motion.div>
           )}
+          {/* "Filter by" fades out as the row heads for the tray and is taken out of the flow there, so the tray hugs the filters. */}
           <motion.div
-            layout={morphing ? "position" : false}
-            transition={transition}
-            className={
-              "tabs-scroll relative flex min-w-0 max-[900px]:overflow-x-auto " +
-              (stuck ? "gap-1 drop-shadow-[0_8px_8px_rgba(68,68,68,0.06)]" : "gap-[6px]")
-            }
-          >
-            {categories.map((c) => (
-              <FilterTab
-                key={c.name}
-                label={c.name}
-                count={c.count}
-                pressed={selected.includes(c.name)}
-                tray={flat}
-                onToggle={() => toggle(c.name)}
-              />
-            ))}
-          </motion.div>
-          {/* The cards/table toggle stays mounted and never moves: it only fades out as the pills go flat and back in once they are
-              restored. While the tray is up it is taken out of the flow (invisible by then) so the tray hugs the tabs. */}
-          <motion.div
-            inert={flat}
-            className={stuck ? "absolute top-1 right-1" : "relative shrink-0"}
+            aria-hidden={flat}
+            className={stuck ? "absolute top-1 left-1" : "relative shrink-0"}
             initial={false}
             animate={{ opacity: flat ? 0 : 1 }}
             transition={{ duration: reduce ? 0 : 0.15, ease: "easeOut" }}
           >
-            <LayoutToggle layout={layout} onChange={changeLayout} />
+            <ControlLabel>Filter by</ControlLabel>
+          </motion.div>
+          <motion.div
+            layout={morphing ? "position" : false}
+            transition={transition}
+            className={"tabs-scroll relative flex min-w-0 gap-1 max-[900px]:overflow-x-auto " + (stuck ? "drop-shadow-[0_8px_8px_rgba(68,68,68,0.06)]" : "")}
+          >
+            {categories.map((c) => (
+              <ControlPill key={c.name} label={c.name} count={c.count} pressed={selected.includes(c.name)} onClick={() => toggle(c.name)} />
+            ))}
           </motion.div>
         </motion.div>
       </nav>
@@ -256,9 +258,9 @@ export function PrinciplesBrowser({ tagline, categories, principles }: { tagline
       <Effect {...reveal(3, reduce)}>
       <motion.main
         key={layout + "|" + selected.join("|")}
-        className={"content py-10 " + (catsOpen ? "max-sm:pt-[4.66px] " : "max-sm:pt-[40.66px] ") + (layout === "cards" ? "grid grid-cols-1 gap-2 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3" : "flex flex-col gap-1")}
+        className={"content " + (layout === "cards" ? "py-10 " : "py-8 ") + (catsOpen ? "max-sm:pt-[4.66px] " : "max-sm:pt-[40.66px] ") + (layout === "cards" ? "grid grid-cols-1 gap-2 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3" : "flex flex-col gap-1")}
       >
-        {visible.map((p, i) => (
+        {visible.flatMap((p, i) => [
           <motion.div
             key={p.id}
             custom={i}
@@ -272,8 +274,12 @@ export function PrinciplesBrowser({ tagline, categories, principles }: { tagline
             ) : (
               <PrincipleRow principle={p} bg={(i % BG_COUNT) + 1} alt={i % 2 === 1} onOpen={(principle, bg, rect) => setOpen({ principle, bg, rect })} />
             )}
-          </motion.div>
-        ))}
+          </motion.div>,
+          // Figma 90:2331: the Test your design block after the first three rows of cards (9; 8 where there are two columns), or after
+          // the last card when a filter leaves fewer. Not in the table view.
+          ...(layout === "cards" && i === Math.min(8, visible.length) - 1 ? [<TestYourDesignBlock key="tyd-2col" className="lg:hidden" />] : []),
+          ...(layout === "cards" && i === Math.min(9, visible.length) - 1 ? [<TestYourDesignBlock key="tyd-3col" className="max-lg:hidden" />] : []),
+        ])}
       </motion.main>
       </Effect>
       <Footer />

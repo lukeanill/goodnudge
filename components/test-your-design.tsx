@@ -4,27 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "@lukeanill/ui/components/drawer";
 import { STARTER_PROMPT } from "@/lib/starter-prompt";
 
-// Figma "Test your design" (11:3791): a white 44px pill with a spark icon; opens a bottom drawer with the prompt to copy.
+// Figma "Tab" (96:2611): a 44px orange pill (12% light wash) with a 16px spark; opens a bottom drawer with the prompt to copy.
 // Drawer fill is the theme foreground token; text is DM Sans medium per the Figma variables.
 // The drawer is the package's Drawer. Inside: title, the prompt in a glass box and "Tap to copy".
 type CopyState = "idle" | "copied" | "manual";
 
-export function TestYourDesign() {
+// Copies the starter prompt. If the clipboard is blocked, selects the given element's text so it can be copied by hand.
+export function useCopyPrompt() {
   const [state, setState] = useState<CopyState>("idle");
-  const promptRef = useRef<HTMLPreElement>(null);
+  const textRef = useRef<HTMLPreElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(timer.current), []);
-
-  const selectPrompt = () => {
-    const el = promptRef.current;
-    if (!el) return;
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    const sel = window.getSelection();
-    sel?.removeAllRanges();
-    sel?.addRange(range);
-  };
 
   const copy = async () => {
     clearTimeout(timer.current);
@@ -33,11 +24,23 @@ export function TestYourDesign() {
       setState("copied");
       timer.current = setTimeout(() => setState("idle"), 2000);
     } catch {
-      // Clipboard blocked: select the text so the designer can copy it by hand.
-      selectPrompt();
+      const el = textRef.current;
+      if (el) {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
       setState("manual");
     }
   };
+
+  return { state, setState, copy, textRef };
+}
+
+export function TestYourDesign() {
+  const { state, setState, copy, textRef: promptRef } = useCopyPrompt();
 
   const label = state === "copied" ? "Copied" : state === "manual" ? "Press Ctrl or ⌘ + C to copy" : "Tap to copy";
 
@@ -46,9 +49,9 @@ export function TestYourDesign() {
       <DrawerTrigger asChild>
         <button
           type="button"
-          className="pointer-events-auto inline-flex h-11 cursor-pointer items-center justify-center gap-[6px] rounded-full border-[0.5px] border-[rgba(242,174,218,0.25)] bg-white pr-[14px] pl-3 max-sm:border-0 max-sm:bg-[#f9f6f8] max-sm:px-4 max-sm:shadow-[-1px_-1px_4px_rgba(255,255,255,0.16),0_8px_24px_rgba(129,41,97,0.12)] text-[16px] leading-none font-medium tracking-normal whitespace-nowrap text-foreground sm:drop-shadow-[0_4px_4px_rgba(68,68,68,0.06)]"
+          className="pointer-events-auto inline-flex h-11 cursor-pointer items-center justify-center gap-1 rounded-full bg-primary-foreground bg-[linear-gradient(#f6f4f41f,#f6f4f41f)] px-3 font-serif text-[15px] leading-[1.4] whitespace-nowrap text-[#f6edea] uppercase max-sm:shadow-[0_8px_24px_rgba(129,41,97,0.16)]"
         >
-          <img src="/brand/spark.svg" alt="" width={20} height={20} className="block h-5 w-5 max-sm:size-[18px]" />
+          <img src="/brand/spark-tab.svg" alt="" width={16} height={16} className="block size-4" />
           Test your design
         </button>
       </DrawerTrigger>

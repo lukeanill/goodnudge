@@ -86,7 +86,7 @@ insert into examples (principle_id, position, site, description, url, domain) va
   (34, 1, 'HelloFresh', 'Delivers pre-measured ingredients with step-by-step recipes that customers cook themselves.', 'https://www.hellofresh.com/about/how-it-works', 'hellofresh.com'),
   (34, 2, 'IKEA', 'Offers online planners where customers design their own wardrobes, kitchens and desks from modules.', 'https://www.ikea.com/us/en/planners/', 'ikea.com'),
   (35, 1, 'TurboTax', 'Ends the tax-filing flow with a completion illustration.', 'https://turbotax.intuit.com/', 'turbotax.com'),
-  (35, 2, 'Alton Towers', 'Takes photos of guests during a ride and offers to sell them as they leave it.', 'https://www.altontowers.com/events/ride-photography/', 'altontowers.com'),
+  (35, 2, 'Alton Towers', 'Takes photos of guests during a ride and offers them to collect as they leave it.', 'https://www.altontowers.com/events/ride-photography/', 'altontowers.com'),
   (36, 1, 'NBCUniversal', 'Launched ''Prime Pod'' ad blocks placed in the first or last break of its prime-time shows.', 'https://www.adweek.com/convergent-tv/inside-nbcuniversals-new-lucrative-prime-pod-ad-format-which-debuts-tonight/', 'nbcuniversal.com'),
   (36, 2, 'UCAS', 'Advises applicants to tie the end of a personal statement back to its opening.', 'https://www.ucas.com/postgraduate/choosing-university/how-write-your-postgraduate-personal-statement', 'ucas.com'),
   (37, 1, 'Notion', 'Labels only its Business plan ''Recommended'' on the pricing page.', 'https://www.notion.com/pricing', 'notion.com'),

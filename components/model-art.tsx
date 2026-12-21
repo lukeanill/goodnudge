@@ -36,6 +36,15 @@ function traits(id: number) {
   };
 }
 
+// The nearest ancestor that scrolls (null: the page itself).
+function scroller(el: HTMLElement): HTMLElement | null {
+  for (let n = el.parentElement; n; n = n.parentElement) {
+    const y = getComputedStyle(n).overflowY;
+    if ((y === "auto" || y === "scroll") && n.scrollHeight > n.clientHeight) return n;
+  }
+  return null;
+}
+
 type Viewer = HTMLElement & { cameraOrbit: string; jumpCameraToGoal: () => void };
 
 let loader: Promise<void> | null = null;
@@ -92,20 +101,23 @@ function onScroll() {
 }
 function subscribe(u: () => void) {
   if (!updaters.size) {
-    window.addEventListener("scroll", onScroll, { passive: true });
+    // Capture, so scrolling inside a panel (the open card scrolls in its own layer, not the page) is heard too.
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
     window.addEventListener("resize", onScroll);
   }
   updaters.add(u);
   return () => {
     updaters.delete(u);
     if (!updaters.size) {
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScroll, { capture: true });
       window.removeEventListener("resize", onScroll);
     }
   };
 }
 
-export function ModelArt({ model, id: cardId, className, live }: { model: NonNullable<Principle["model"]>; id: number; className: string; live?: boolean }) {
+/** `rest`: "middle" (cards) rests in the middle of the screen and tumbles towards either edge. "top" (the open card's title art) rests where
+ *  it starts, at the top of its scrolling panel, and makes its whole tumble as the panel scrolls it out of view. */
+export function ModelArt({ model, id: cardId, className, live, rest = "middle" }: { model: NonNullable<Principle["model"]>; id: number; className: string; live?: boolean; rest?: "middle" | "top" }) {
   const box = useRef<HTMLDivElement>(null);
   const [showLive, setShowLive] = useState(false); // the live model has drawn, so the still can step aside
 
@@ -129,7 +141,13 @@ export function ModelArt({ model, id: cardId, className, live }: { model: NonNul
     // own curve (yaw straight, pitch up and back, roll a full wave), so the model never just spins about a single line.
     const aim = () => {
       const r = el.getBoundingClientRect();
-      const s = Math.max(-1, Math.min(1, 1 - ((r.top + r.height / 2) / window.innerHeight) * 2));
+      let s: number;
+      if (rest === "top") {
+        const panel = scroller(el);
+        const top = r.top - (panel ? panel.getBoundingClientRect().top : 0) + (panel ? panel.scrollTop : window.scrollY); // place in the panel
+        const scrolled = panel ? panel.scrollTop : window.scrollY;
+        s = Math.max(0, Math.min(1, scrolled / Math.max(1, top + r.height)));
+      } else s = Math.max(-1, Math.min(1, 1 - ((r.top + r.height / 2) / window.innerHeight) * 2));
       goal[0] = ROLL * model.amp * t.roll * Math.sin(Math.PI * s);
       goal[1] = PITCH * model.amp * t.pitch * Math.sin(0.75 * Math.PI * s);
       goal[2] = YAW * model.amp * t.yaw * s;
@@ -257,7 +275,7 @@ export function ModelArt({ model, id: cardId, className, live }: { model: NonNul
       inView = false;
       drop();
     };
-  }, [live, cardId, model.glb, model.distance, model.amp, model.shift]);
+  }, [live, rest, cardId, model.glb, model.distance, model.amp, model.shift]);
 
   return (
     <div ref={box} className={className + " relative"}>

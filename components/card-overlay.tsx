@@ -163,7 +163,7 @@ export function CardOverlay({
         style={{ pointerEvents: phase === "open" ? "auto" : "none" }}
       >
         <motion.header
-          className="absolute inset-x-0 top-0 z-10 flex items-center px-4 pt-[calc(1.5rem+env(safe-area-inset-top))] md:px-10"
+          className="absolute inset-x-0 top-0 z-10 flex items-center px-4 pt-[calc(1.5rem+env(safe-area-inset-top))] md:px-12 md:pt-8"
           initial={{ opacity: 0, y: dy }}
           animate={closing ? { opacity: 0, y: dy } : { opacity: 1, y: 0 }}
           transition={closing ? t(0.2) : t(0.35, 0.5)}
@@ -172,22 +172,24 @@ export function CardOverlay({
             type="button"
             onClick={close}
             aria-label="Back to all principles"
-            className="cursor-pointer text-background"
+            className="flex h-12 cursor-pointer items-center gap-[18px] px-0.5 text-[#f9f6f8]"
           >
-            <BackArrow className="block h-auto w-[133px]" />
+            {/* Figma 83:2350: a chevron and BACK in Intan 24. */}
+            <BackArrow className="block h-[22px] w-[12.5px] shrink-0" />
+            <span aria-hidden className="pt-1 font-serif text-[24px] leading-none uppercase">Back</span>
           </button>
         </motion.header>
 
-        {/* Figma OPEN (83:2050): the card has 40px padding and its content column another 80px, so content starts 120px in, 1040px wide. */}
+        {/* Figma OPEN (83:2293): the content column starts 136px down (24px under the 112px top bar), 1040px wide. */}
         <motion.div
-          className="mx-auto flex w-full max-w-[1040px] flex-col gap-16 px-4 pt-[calc(6.5rem+env(safe-area-inset-top))] pb-[calc(5rem+env(safe-area-inset-bottom))] md:gap-24 md:px-10 md:pt-[120px] md:pb-[120px] lg:px-0"
+          className="mx-auto flex w-full max-w-[1040px] flex-col gap-16 px-4 pt-[calc(6.5rem+env(safe-area-inset-top))] pb-[calc(5rem+env(safe-area-inset-bottom))] md:gap-24 md:px-10 md:pt-[136px] md:pb-[120px] lg:px-0"
           initial={{ opacity: 0, y: dy }}
           animate={closing ? { opacity: 0, y: dy } : { opacity: 1, y: 0 }}
           transition={closing ? t(0.2) : t(0.35, 1.15)}
         >
           <div className="flex flex-col-reverse items-start gap-4 md:flex-row md:justify-between md:gap-6">
             <div className="flex min-w-0 flex-col gap-1 pt-2">
-              <h1 className="font-serif text-[40px] leading-[1.2] font-normal text-white md:text-[60px]">
+              <h1 className="font-serif text-[40px] leading-[1.2] font-normal text-primary md:text-[60px]">
                 {principle.name}
               </h1>
               {principle.aka.length > 0 && (
@@ -273,6 +275,7 @@ function TitleArt({ principle }: { principle: Principle }) {
         model={principle.model}
         id={principle.id}
         live
+        rest="top"
         className={slot}
       />
     );
@@ -377,7 +380,7 @@ function RatingPicker({ rating, reason }: { rating: number; reason: string }) {
                     : mine
                       ? "border-white bg-white text-foreground"
                       : ours
-                        ? "border-transparent bg-primary-foreground bg-[linear-gradient(#1e1e1e52,#1e1e1e52)] text-white"
+                        ? "border-transparent bg-[#1e1e1ecc] text-white"
                         : "border-white text-white enabled:cursor-pointer enabled:hover:bg-white/10")
                 }
               >

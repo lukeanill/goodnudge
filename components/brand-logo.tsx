@@ -6,8 +6,8 @@ import { useState } from "react";
 // Brandfetch's terms say these images must be loaded from their CDN (hotlinked), not saved into the repo.
 // Order tried: the symbol as SVG (the bare brandmark), then the square app-style icon (Brandfetch only offers that as an image,
 // not SVG), then our own lettermark. The lettermark is also what shows until a client ID is set.
-// The client ID is public by design: set NEXT_PUBLIC_BRANDFETCH_CLIENT_ID in the environment (Vercel and .env.local).
-const CLIENT_ID = process.env.NEXT_PUBLIC_BRANDFETCH_CLIENT_ID;
+// The client ID is public by design (Brandfetch says so). NEXT_PUBLIC_BRANDFETCH_CLIENT_ID overrides it if set.
+const CLIENT_ID = process.env.NEXT_PUBLIC_BRANDFETCH_CLIENT_ID || "1iduUFS78jOZ9ewBRDR";
 
 export function BrandLogo({ domain, name }: { domain?: string; name: string }) {
   const sources =

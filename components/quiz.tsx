@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { WavesBackground } from "@lukeanill/ui/components/backgrounds/effects/waves";
 import { principleSlug, type Principle } from "@/lib/content";
-import { QUIZ, QUIZ_SECONDS } from "@/lib/quiz";
+import { QUIZ_SETS, QUIZ_SECONDS } from "@/lib/quiz";
 import { TestYourDesign } from "./test-your-design";
 import { QuizPill } from "./quiz-pill";
 import { ModelArt } from "./model-art";
@@ -21,7 +21,14 @@ export function Quiz({ principles }: { principles: Principle[] }) {
   const ends = useRef(0);
   const heading = useRef<HTMLHeadingElement>(null);
 
+  // Which set of questions: a random one the first time, then the next set on each retry.
+  const [set, setSet] = useState(0);
+  const played = useRef(false);
+  const QUIZ = QUIZ_SETS[set];
+
   const start = () => {
+    setSet(played.current ? (set + 1) % QUIZ_SETS.length : Math.floor(Math.random() * QUIZ_SETS.length));
+    played.current = true;
     ends.current = Date.now() + QUIZ_SECONDS * 1000;
     setPicks([]);
     setLeft(QUIZ_SECONDS);

@@ -4,15 +4,18 @@ import { Arrow, Box, Cap, Check, Leaf, Stars, Swatch } from "./kit";
 
 type Pair = { dark: ComponentType; good: ComponentType };
 
-// 9 Choice Overload: a wall of shades vs a short quiz that narrows to four.
+// 9 Choice Overload: a wall of shades with the priciest tagged "Best match" vs a short quiz that narrows to four.
 const OverloadDark = () => (
   <Frame>
     <div className="grid grid-cols-10 gap-1">
       {Array.from({ length: 70 }, (_, i) => (
-        <Swatch key={i} tone={i * 3} className="size-[18px]" />
+        <Swatch key={i} tone={i * 3} className={"size-[18px]" + (i === 23 ? " outline-2 outline-offset-1 outline-primary" : "")} />
       ))}
     </div>
-    <Money now="140" size={34} />
+    <div className="flex items-center gap-3">
+      <Chip active>Best match</Chip>
+      <Money now="$68" size={30} />
+    </div>
   </Frame>
 );
 const OverloadGood = () => (

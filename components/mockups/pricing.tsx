@@ -48,7 +48,7 @@ const DecoyGood = () => (
   </Frame>
 );
 
-// 3 Charm Pricing: 19 looks bigger than .99 vs the same price with the full total shown.
+// 3 Charm Pricing: 19 looks bigger than .99 vs a round $20.
 const CharmDark = () => (
   <Frame>
     <Lipstick className="h-[116px]" />
@@ -60,12 +60,8 @@ const CharmDark = () => (
 );
 const CharmGood = () => (
   <Frame>
-    <Lipstick className="h-[96px]" />
-    <Money now="$19.99" size={34} />
-    <div className="w-full rounded-[4px] border border-primary p-3">
-      <Row label="Checkout total" value="$19.99" strong />
-      <Small>Tax included</Small>
-    </div>
+    <Lipstick className="h-[116px]" />
+    <span className="font-heading text-[48px] leading-none text-primary">$20</span>
   </Frame>
 );
 

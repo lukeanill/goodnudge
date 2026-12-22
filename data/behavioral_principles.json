@@ -60,7 +60,7 @@
       "darkPatternExample": "The store prices a lipstick at $19.99 so it feels closer to $19 than $20.",
       "darkPatternRating": 2,
       "darkPatternReason": "It's a mild trick that most shoppers accept.",
-      "healthyExample": "The store uses $19.99 pricing but shows the full total clearly at checkout."
+      "healthyExample": "The store uses round prices, like $20, so shoppers see the real cost at a glance."
     },
     {
       "id": 4,
@@ -130,9 +130,9 @@
         "Hick's Law"
       ],
       "description": "Too many options increase decision time and can lead to no decision at all.",
-      "darkPatternExample": "The store shows all 140 foundation shades on one huge page.",
+      "darkPatternExample": "The store shows all 140 foundation shades on one page and tags the priciest one 'Best match', so tired shoppers just pick it.",
       "darkPatternRating": 2,
-      "darkPatternReason": "Too many options overwhelm shoppers, so they leave without buying.",
+      "darkPatternReason": "It overwhelms shoppers on purpose, then steers them to the priciest shade.",
       "healthyExample": "The store offers a 3-question quiz that narrows the shades down to 4 matches."
     },
     {

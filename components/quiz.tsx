@@ -178,13 +178,15 @@ export function Quiz({ principles }: { principles: Principle[] }) {
 }
 
 // A principle card on the results (Figma 104:4157, 454 x 279): the card art, category top right, the illustration top left,
-// name and description at the bottom. Opens that principle's card on the home page.
+// name and description at the bottom. Opens that principle's card on the home page in a new tab, so the results stay open.
 function QuizCard({ principle, bg }: { principle: Principle; bg: number }) {
   const num = String(bg).padStart(2, "0");
   const shadow = "[text-shadow:0_1px_2px_rgba(0,0,0,0.16)]";
   return (
     <Link
       href={`/?principle=${principleSlug(principle.name)}`}
+      target="_blank"
+      rel="noopener"
       className="group relative flex min-h-[279px] flex-col justify-between overflow-clip rounded-[12px] bg-secondary p-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
     >
       <img
@@ -202,7 +204,10 @@ function QuizCard({ principle, bg }: { principle: Principle; bg: number }) {
         <img src={principle.image.src} alt="" width={principle.image.w} height={principle.image.h} className="pointer-events-none absolute top-8 left-8 h-[88px] w-[94px] object-contain" />
       ) : null}
       <div className="relative flex flex-col gap-1 pt-[88px]">
-        <h3 className={"font-serif text-[23px] leading-[1.2] font-normal text-primary " + shadow}>{principle.name}</h3>
+        <h3 className={"font-serif text-[23px] leading-[1.2] font-normal text-primary " + shadow}>
+          {principle.name}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </h3>
         <p className={"text-[15px] leading-[1.4] font-[450] text-[#f9f6f8] " + shadow}>{principle.description.split(" *")[0]}</p>
       </div>
     </Link>

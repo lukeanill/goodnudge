@@ -129,12 +129,25 @@ export function Quiz({ principles }: { principles: Principle[] }) {
 
         {phase === "done" && (
           <div className="flex flex-col items-start">
-            <h1 ref={heading} tabIndex={-1} className="flex flex-col gap-1 pb-10 font-serif text-[40px] leading-[1.2] font-normal uppercase outline-none sm:text-[57px]">
-              <span className="text-primary-foreground">you scored</span>
-              <span className="text-[#b73b0a]">
-                {score} of {QUIZ.length}
-              </span>
-            </h1>
+            {/* Figma 105:4234: the score on the left, Retry (an orange pill, Intan 37px) top right. Retry starts the clock again straight away. */}
+            <div className="flex w-full items-start justify-between gap-6">
+              <h1 ref={heading} tabIndex={-1} className="flex flex-col gap-1 pb-10 font-serif text-[40px] leading-[1.2] font-normal uppercase outline-none sm:text-[57px]">
+                <span className="text-primary-foreground">you scored</span>
+                <span className="text-[#b73b0a]">
+                  {score} of {QUIZ.length}
+                </span>
+              </h1>
+              <button
+                type="button"
+                onClick={() => {
+                  window.scrollTo({ top: 0 });
+                  start();
+                }}
+                className="mt-px shrink-0 cursor-pointer rounded-full bg-primary-foreground bg-[linear-gradient(#f6f4f41f,#f6f4f41f)] px-5 py-4 font-serif text-[26px] leading-none text-[#f6f4f4f5] uppercase transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-foreground active:scale-[0.98] sm:w-[176px] sm:p-6 sm:text-[37px]"
+              >
+                Retry
+              </button>
+            </div>
             <ol className="flex w-full flex-col gap-3">
               {QUIZ.map((x, i) => {
                 const pick = picks[i] ?? null;

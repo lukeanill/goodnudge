@@ -60,7 +60,7 @@
       "darkPatternExample": "The store prices a lipstick at $19.99 so it feels closer to $19 than $20.",
       "darkPatternRating": 2,
       "darkPatternReason": "It's a mild trick that most shoppers accept.",
-      "healthyExample": "The store uses round prices, like $20, so shoppers see the real cost at a glance."
+      "healthyExample": "The store's '$20 to $25' filter rounds prices up, so $19.95 and $19.99 lipsticks sit beside $24.99 ones, not the $10s."
     },
     {
       "id": 4,

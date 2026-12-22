@@ -48,7 +48,7 @@ const DecoyGood = () => (
   </Frame>
 );
 
-// 3 Charm Pricing: 19 looks bigger than .99 vs a round $20.
+// 3 Charm Pricing: 19 looks bigger than .99 vs a "$20 to $25" filter that puts $19.95 and $19.99 beside $24.99.
 const CharmDark = () => (
   <Frame>
     <Lipstick className="h-[116px]" />
@@ -60,8 +60,15 @@ const CharmDark = () => (
 );
 const CharmGood = () => (
   <Frame>
-    <Lipstick className="h-[116px]" />
-    <span className="font-heading text-[48px] leading-none text-primary">$20</span>
+    <Chip active>$20 to $25</Chip>
+    <div className="flex items-end gap-5">
+      {["$19.95", "$19.99", "$24.99"].map((p) => (
+        <div key={p} className="flex flex-col items-center gap-2">
+          <Lipstick className="h-[84px]" />
+          <span className="font-heading text-[20px] leading-none text-primary">{p}</span>
+        </div>
+      ))}
+    </div>
   </Frame>
 );
 

@@ -9,8 +9,8 @@ update principles set
   dark_pattern_reason = 'It overwhelms shoppers on purpose, then steers them to the priciest shade.'
 where id = 9 and dark_pattern_example = 'The store shows all 140 foundation shades on one huge page.';
 
--- #3 Charm Pricing: the good nudge now contrasts with .99 pricing.
-update principles set healthy_example = 'The store uses round prices, like $20, so shoppers see the real cost at a glance.'
+-- #3 Charm Pricing: the good nudge now counters the left-digit effect with a price filter that rounds up.
+update principles set healthy_example = 'The store''s ''$20 to $25'' filter rounds prices up, so $19.95 and $19.99 lipsticks sit beside $24.99 ones, not the $10s.'
 where id = 3 and healthy_example = 'The store uses $19.99 pricing but shows the full total clearly at checkout.';
 
 commit;

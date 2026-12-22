@@ -55,7 +55,7 @@ export function TestYourDesign() {
           Test your design
         </button>
       </DrawerTrigger>
-      <DrawerContent className="border-t-0 bg-foreground after:bg-foreground [--glass-overlay-saturate:100%] [backdrop-filter:none] [background-image:none]">
+      <DrawerContent className="border-t-0 bg-foreground after:bg-foreground [&>span:first-child]:hidden [--glass-overlay-saturate:100%] [backdrop-filter:none] [background-image:none]">
         <div className="mx-auto flex w-full max-w-[571px] flex-col gap-4 px-4 pt-6 pb-10 md:px-10">
           <DrawerTitle className="font-body text-[18px] leading-[1.6] font-medium tracking-normal text-white normal-case">Copy this prompt into Claude to get started</DrawerTitle>
           <button

@@ -14,6 +14,7 @@ import { LayoutToggle, type Layout } from "./layout-toggle";
 import { CardOverlay } from "./card-overlay";
 import { Footer } from "./footer";
 import { TestYourDesign } from "./test-your-design";
+import { QuizPill } from "./quiz-pill";
 import { TestYourDesignBlock } from "./test-your-design-block";
 import { ControlLabel, ControlPill } from "./control-pill";
 
@@ -139,7 +140,10 @@ export function PrinciplesBrowser({ tagline, categories, principles }: { tagline
         {...reveal(2, reduce)}
         className="absolute top-4 right-4 max-sm:fixed max-sm:top-auto max-sm:right-0 max-sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] max-sm:left-0 max-sm:z-20 max-sm:mx-auto max-sm:w-fit md:top-10 md:right-10 lg:right-[50px]"
       >
-        <TestYourDesign />
+        <div className="flex items-center gap-3">
+          <QuizPill />
+          <TestYourDesign />
+        </div>
       </Effect>
       <header className="content flex flex-col items-start lg:pt-8">
         <Effect {...reveal(0, reduce)} className="w-full">
